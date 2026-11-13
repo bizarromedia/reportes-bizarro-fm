@@ -1,0 +1,74 @@
+import { getSupabase } from "./supabase";
+import type { ChartPoint, Kpi, KpiKey, WeeklyReport } from "./types";
+
+export const REPORTS_TABLE = "marketing_weekly_reports";
+
+/** Devuelve las semanas del año indicado para un cliente, ordenadas de más antigua a más reciente. */
+export async function getWeeklyReports(
+  clientSlug: string,
+  year: number = new Date().getUTCFullYear(),
+): Promise<WeeklyReport[]> {
+  const { data, error } = await getSupabase()
+    .from(REPORTS_TABLE)
+    .select(
+      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary",
+    )
+    .eq("client_slug", clientSlug)
+    .gte("week_start", `${year}-01-01`)
+    .lte("week_start", `${year}-12-31`)
+    .order("week_start", { ascending: true });
+
+  if (error) {
+    throw new Error(`Error consultando Supabase: ${error.message}`);
+  }
+
+  return (data ?? []) as WeeklyReport[];
+}
+
+/** Variación porcentual entre dos valores. Devuelve null si no se puede calcular. */
+export function percentChange(current: number | null, previous: number | null): number | null {
+  if (current == null || previous == null || previous === 0) return null;
+  return ((current - previous) / previous) * 100;
+}
+
+const KPI_DEFINITIONS: { key: KpiKey; label: string }[] = [
+  { key: "users", label: "Usuarios" },
+  { key: "avg_time_on_site_seconds", label: "Tiempo en el sitio" },
+  { key: "social_reach", label: "Alcance social" },
+  { key: "followers", label: "Seguidores" },
+];
+
+/** Construye los 4 KPIs comparando la última semana con la anterior. */
+export function buildKpis(reports: WeeklyReport[]): Kpi[] {
+  const latest = reports.at(-1);
+  const previous = reports.at(-2);
+
+  return KPI_DEFINITIONS.map(({ key, label }) => {
+    const current = latest?.[key] ?? null;
+    const prev = previous?.[key] ?? null;
+    return { key, label, current, variation: percentChange(current, prev) };
+  });
+}
+
+/** Adapta las filas a la forma que consumen los gráficos. */
+export function toChartPoints(reports: WeeklyReport[]): ChartPoint[] {
+  return reports.map((r) => ({
+    week: r.week_start,
+    label: formatWeekLabel(r.week_start),
+    users: r.users ?? 0,
+    timeOnSite: r.avg_time_on_site_seconds ?? 0,
+    reach: r.social_reach ?? 0,
+    interactions: r.social_interactions ?? 0,
+  }));
+}
+
+const weekFormatter = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
+/** "2026-11-02" -> "2 nov". Se formatea en UTC para evitar desfases de zona horaria. */
+export function formatWeekLabel(isoDate: string): string {
+  return weekFormatter.format(new Date(`${isoDate}T00:00:00Z`));
+}

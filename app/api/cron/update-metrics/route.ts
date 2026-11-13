@@ -1,0 +1,93 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { verifyCronRequest } from "@/lib/cron-auth";
+import { generateExecutiveSummary, type WeekSnapshot } from "@/lib/executive-summary";
+import { fetchGaWeek } from "@/lib/google-analytics";
+import { REPORTS_TABLE } from "@/lib/reports";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const toIsoDate = (date: Date) => date.toISOString().slice(0, 10);
+
+/**
+ * GET /api/cron/update-metrics
+ * Lo invoca Vercel Cron (ver vercel.json) con `Authorization: Bearer $CRON_SECRET`.
+ *
+ * 1. Lee de GA4 usuarios activos y duración media de sesión de los últimos 7 días (hasta ayer).
+ * 2. Toma los datos de redes sociales ya guardados en la tabla para esa semana y el periodo anterior.
+ * 3. Genera el resumen ejecutivo (3 viñetas) con Claude y guarda el registro semanal (upsert).
+ *
+ * Si la generación del resumen falla, no se guarda nada: la siguiente ejecución lo reintenta.
+ */
+export async function GET(request: NextRequest) {
+  const auth = verifyCronRequest(request);
+  if (!auth.ok) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
+  const clientSlug = process.env.CRON_CLIENT_SLUG ?? "bizarro-fm";
+
+  // Ventana: los 7 días completos que terminan ayer (UTC). week_start = primer día de la ventana.
+  const windowEnd = new Date(Date.now() - DAY_MS);
+  const windowStart = new Date(windowEnd.getTime() - 6 * DAY_MS);
+  const weekStart = toIsoDate(windowStart);
+  const weekEnd = toIsoDate(windowEnd);
+
+  try {
+    const supabase = getSupabaseAdmin();
+
+    // 1) Google Analytics
+    const ga = await fetchGaWeek(weekStart, weekEnd);
+
+    // 2) Histórico guardado: semana actual (si ya existe) y la anterior.
+    const { data, error: readError } = await supabase
+      .from(REPORTS_TABLE)
+      .select("week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers")
+      .eq("client_slug", clientSlug)
+      .lte("week_start", weekEnd)
+      .order("week_start", { ascending: false })
+      .limit(2);
+
+    if (readError) throw new Error(`Lectura en Supabase: ${readError.message}`);
+
+    const stored = (data ?? []) as WeekSnapshot[];
+    const existing = stored.find((row) => row.week_start === weekStart) ?? null;
+    const previous = stored.find((row) => row.week_start < weekStart) ?? null;
+
+    const snapshot: WeekSnapshot = {
+      week_start: weekStart,
+      users: ga.activeUsers,
+      avg_time_on_site_seconds: Math.round(ga.avgSessionSeconds),
+      // Redes sociales: se conservan los valores ya cargados en la tabla para esta semana.
+      social_reach: existing?.social_reach ?? null,
+      social_interactions: existing?.social_interactions ?? null,
+      followers: existing?.followers ?? null,
+    };
+
+    // 3) Resumen con Claude y guardado
+    const ai_summary = await generateExecutiveSummary(snapshot, previous);
+
+    const { error: writeError } = await supabase
+      .from(REPORTS_TABLE)
+      .upsert(
+        { client_slug: clientSlug, ...snapshot, ai_summary },
+        { onConflict: "client_slug,week_start" },
+      );
+
+    if (writeError) throw new Error(`Escritura en Supabase: ${writeError.message}`);
+
+    return NextResponse.json({
+      ok: true,
+      client_slug: clientSlug,
+      week_start: weekStart,
+      week_end: weekEnd,
+      saved: snapshot,
+      social_data_from_table: existing !== null,
+      ai_summary,
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Error desconocido";
+    console.error("[cron/update-metrics]", message);
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+  }
+}
