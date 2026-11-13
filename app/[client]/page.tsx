@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "Métricas semanales de Bizarro FM",
       url: `https://reportes.bizarro.fm/${client}`,
     },
-    description: `Reporte semanal de ${name}: usuarios, tiempo en el sitio, búsqueda orgánica, ingresos de AdSense y resumen ejecutivo.`,
+    description: `Alcance semanal de ${name}: usuarios, tiempo en el sitio, búsqueda orgánica, ingresos de AdSense y resumen ejecutivo.`,
   };
 }
 
@@ -187,7 +187,7 @@ function Header({
           <img src={logo} alt={brandName} className="h-14 w-auto sm:h-16" />
         )}
         <h1 className="text-2xl font-black uppercase leading-none tracking-tight text-ink sm:text-4xl lg:text-5xl">
-          Reporte semanal del sitio web
+          Alcance semanal de Bizarro FM
         </h1>
       </div>
       <p className="text-sm text-slate-500">
