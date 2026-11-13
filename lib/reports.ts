@@ -11,7 +11,7 @@ export async function getWeeklyReports(
   const { data, error } = await getSupabase()
     .from(REPORTS_TABLE)
     .select(
-      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary, search_clicks, search_impressions, search_avg_position, ad_earnings, ad_currency",
+      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary, search_clicks, search_impressions, search_avg_position, ad_earnings, ad_currency, fb_followers",
     )
     .eq("client_slug", clientSlug)
     .gte("week_start", `${year}-01-01`)

@@ -19,6 +19,8 @@ export type WeeklyReport = {
   /** AdSense: ingresos estimados de la semana (en la moneda de la cuenta). */
   ad_earnings: number | null;
   ad_currency: string | null;
+  /** Facebook: seguidores de la página (snapshot). */
+  fb_followers: number | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";
