@@ -128,10 +128,9 @@ function Header({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo} alt={brandName} className="h-14 w-auto sm:h-16" />
         )}
-        <div>
-          <p className="text-sm font-medium text-brand">Reporte semanal del sitio web</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">{brandName}</h1>
-        </div>
+        <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+          Reporte semanal del sitio web
+        </h1>
       </div>
       <p className="text-sm text-slate-500">
         {year} · {weeks} {weeks === 1 ? "semana" : "semanas"}
