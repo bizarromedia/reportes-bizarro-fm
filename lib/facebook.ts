@@ -49,41 +49,40 @@ export async function fetchFacebookWeek(startDate: string, endDate: string): Pro
   const since = Math.floor(Date.parse(`${startDate}T00:00:00Z`) / 1000);
   const until = Math.floor((Date.parse(`${endDate}T00:00:00Z`) + 86_400_000) / 1000);
 
-  // 1) Publicaciones del periodo (permiso pages_read_engagement).
-  const postsRes = await fetch(
-    `${GRAPH}/${pageId}/posts?fields=id,message,permalink_url,shares&since=${since}&until=${until}&limit=100&access_token=${t}`,
-  );
-  const posts = (await postsRes.json()) as GraphList<{
+  // 1) Publicaciones del periodo con likes y comentarios (pages_read_engagement, pages_read_user_content).
+  // Si esos campos fallan, se reintenta solo con id, mensaje, enlace y compartidos.
+  type Post = {
     id: string;
     message?: string;
     permalink_url?: string;
     shares?: { count: number };
-  }>;
+    likes?: { summary?: { total_count: number } };
+    comments?: { summary?: { total_count: number } };
+  };
+  const listUrl = (fields: string) =>
+    `${GRAPH}/${pageId}/posts?fields=${encodeURIComponent(fields)}&since=${since}&until=${until}&limit=100&access_token=${t}`;
+  const FULL = "id,message,permalink_url,shares,likes.summary(true).limit(0),comments.summary(true).limit(0)";
+  const BASIC = "id,message,permalink_url,shares";
+
+  let postsRes = await fetch(listUrl(FULL));
+  let posts = (await postsRes.json()) as GraphList<Post>;
+  let withReactions = postsRes.ok && !!posts.data;
+  if (!withReactions) {
+    postsRes = await fetch(listUrl(BASIC));
+    posts = (await postsRes.json()) as GraphList<Post>;
+  }
   if (!postsRes.ok || !posts.data) throw new Error(`Facebook posts: ${posts.error?.message ?? "sin datos"}`);
 
-  // 2) Likes y comentarios en lote. Si el token no tiene permiso, se dejan en null.
-  const ids = posts.data.map((p) => p.id);
   const reactions = new Map<string, number>();
-  if (ids.length > 0) {
-    const batchRes = await fetch(
-      `${GRAPH}/?ids=${ids.join(",")}&fields=likes.summary(true).limit(0),comments.summary(true).limit(0)&access_token=${t}`,
-    );
-    const batch = (await batchRes.json()) as Record<string, {
-      likes?: { summary?: { total_count: number } };
-      comments?: { summary?: { total_count: number } };
-    }> & { error?: unknown };
-    if (batchRes.ok && !("error" in batch)) {
-      for (const id of ids) {
-        const item = batch[id];
-        if (!item) continue;
-        reactions.set(id, (item.likes?.summary?.total_count ?? 0) + (item.comments?.summary?.total_count ?? 0));
-      }
+  if (withReactions) {
+    for (const p of posts.data) {
+      reactions.set(p.id, (p.likes?.summary?.total_count ?? 0) + (p.comments?.summary?.total_count ?? 0));
     }
   }
 
   const topPosts: FacebookTopPost[] = posts.data.map((p) => {
     const shares = p.shares?.count ?? 0;
-    const base = reactions.get(p.id);
+    const base = withReactions ? reactions.get(p.id) ?? 0 : null;
     return {
       id: p.id,
       message: p.message ? p.message.slice(0, 140) : null,
