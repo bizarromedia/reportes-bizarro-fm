@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { siGoogleadsense, siGooglesearchconsole, siInstagram, siThreads } from "simple-icons";
+import { siGoogleadsense, siGooglesearchconsole, siInstagram, siThreads, siX } from "simple-icons";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { KpiCard } from "@/components/KpiCard";
 import { TrafficChart } from "@/components/TrafficChart";
@@ -12,6 +12,7 @@ import { SocialCards } from "@/components/SocialCards";
 import { FacebookSection } from "@/components/FacebookSection";
 import { InstagramSection } from "@/components/InstagramSection";
 import { ThreadsSection } from "@/components/ThreadsSection";
+import { XSection } from "@/components/XSection";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
 import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
@@ -154,7 +155,7 @@ export default async function ClientDashboard({ params }: Props) {
 
       <section aria-label="Redes sociales" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Redes sociales</h2>
-        <SocialCards facebookFollowers={latest.fb_followers} instagramFollowers={latest.ig_followers} threadsFollowers={latest.threads_followers} />
+        <SocialCards facebookFollowers={latest.fb_followers} instagramFollowers={latest.ig_followers} threadsFollowers={latest.threads_followers} xFollowers={latest.x_followers} />
       </section>
 
       <section aria-label="Facebook" className="space-y-6">
@@ -180,6 +181,16 @@ export default async function ClientDashboard({ params }: Props) {
           Threads
         </h2>
         <ThreadsSection views={latest.threads_views} interactions={latest.threads_interactions} topPosts={latest.threads_top_posts} />
+      </section>
+
+      <section aria-label="X" className="space-y-6">
+        <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
+            <path d={siX.path} fill={`#${siX.hex}`} />
+          </svg>
+          X
+        </h2>
+        <XSection impressions={latest.x_impressions} interactions={latest.x_interactions} topPosts={latest.x_top_posts} />
       </section>
 
       <p className="text-center text-xs text-slate-400">

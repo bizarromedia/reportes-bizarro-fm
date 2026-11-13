@@ -25,6 +25,9 @@ export type WeekSnapshot = {
   threads_followers?: number | null;
   threads_views?: number | null;
   threads_interactions?: number | null;
+  x_followers?: number | null;
+  x_impressions?: number | null;
+  x_interactions?: number | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */

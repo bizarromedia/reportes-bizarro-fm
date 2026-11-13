@@ -33,6 +33,10 @@ export type WeeklyReport = {
   threads_views: number | null;
   threads_interactions: number | null;
   threads_top_posts: { id: string; permalink: string | null; text: string | null; likes: number; replies: number; reposts: number; quotes: number; interactions: number }[] | null;
+  x_followers: number | null;
+  x_impressions: number | null;
+  x_interactions: number | null;
+  x_top_posts: { id: string; text: string | null; likes: number; reposts: number; replies: number; quotes: number; interactions: number }[] | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";
