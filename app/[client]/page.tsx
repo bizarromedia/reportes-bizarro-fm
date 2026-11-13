@@ -90,6 +90,10 @@ export default async function ClientDashboard({ params }: Props) {
         <UsersLineChart data={chartData} color={brand.primary} year={year} />
       </section>
 
+      <section className="panel p-5 sm:p-6">
+        <TrafficChart data={chartData} color={brand.primary} />
+      </section>
+
       <section aria-label="Búsqueda orgánica" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Búsqueda orgánica (Search Console)</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -107,9 +111,6 @@ export default async function ClientDashboard({ params }: Props) {
         </div>
       </section>
 
-      <section className="panel p-5 sm:p-6">
-        <TrafficChart data={chartData} color={brand.primary} />
-      </section>
 
       <section aria-label="Ingresos" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Ingresos (AdSense)</h2>
