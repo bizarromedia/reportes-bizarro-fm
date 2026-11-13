@@ -10,7 +10,7 @@ type Props = {
 };
 
 const money = (value: number, currency: string) =>
-  new Intl.NumberFormat("es-MX", { style: "currency", currency, maximumFractionDigits: 2 }).format(value);
+  new Intl.NumberFormat("es-MX", { style: "currency", currency, currencyDisplay: "code", maximumFractionDigits: 2 }).format(value);
 
 export function EarningsChart({ data, color, currency }: Props) {
   return (

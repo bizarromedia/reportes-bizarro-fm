@@ -26,7 +26,7 @@ function formatKpiValue(kpi: Kpi): string {
 }
 
 const money = (value: number, currency: string) =>
-  new Intl.NumberFormat("es-MX", { style: "currency", currency, maximumFractionDigits: 2 }).format(value);
+  new Intl.NumberFormat("es-MX", { style: "currency", currency, currencyDisplay: "code", maximumFractionDigits: 2 }).format(value);
 
 function formatSearchValue(value: number | null, kind: "int" | "percent" | "position"): string {
   if (value == null) return "—";
