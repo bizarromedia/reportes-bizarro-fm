@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { siGooglesearchconsole } from "simple-icons";
+import { siGoogleadsense, siGooglesearchconsole } from "simple-icons";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { KpiCard } from "@/components/KpiCard";
 import { TrafficChart } from "@/components/TrafficChart";
@@ -126,7 +126,12 @@ export default async function ClientDashboard({ params }: Props) {
 
 
       <section aria-label="Ingresos" className="space-y-6">
-        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Ingresos (AdSense)</h2>
+        <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
+            <path d={siGoogleadsense.path} fill={`#${siGoogleadsense.hex}`} />
+          </svg>
+          Ingresos (AdSense)
+        </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <KpiCard
             label="Ingresos de la semana"

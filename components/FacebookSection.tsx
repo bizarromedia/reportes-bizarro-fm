@@ -33,31 +33,35 @@ export function FacebookSection({ reach, interactions, topPosts }: Props) {
         </article>
       </div>
 
-      <div className="panel p-5 sm:p-6">
+      <div className="space-y-4">
         <h3 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Top 3 de la semana</h3>
         {posts.length === 0 ? (
-          <p className="mt-4 text-sm text-ink/60">No hay publicaciones registradas en esta semana.</p>
+          <div className="panel p-5">
+            <p className="text-sm text-ink/60">No hay publicaciones registradas en esta semana.</p>
+          </div>
         ) : (
-          <ol className="mt-4 divide-y-2 divide-ink">
+          <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {posts.map((post, i) => (
-              <li key={post.id} className="flex items-start gap-4 py-4">
-                <span className="text-3xl font-black leading-none text-brand">{i + 1}</span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-ink">{post.message ?? "Publicación sin texto"}</p>
-                  <p className="mt-1 text-sm text-ink/60">
+              <li key={post.id} className="panel flex flex-col">
+                <div className="flex items-center justify-between border-b-2 border-ink px-5 py-3">
+                  <span className="text-3xl font-black leading-none text-brand">{i + 1}</span>
+                  <span className="text-sm font-bold text-ink">
                     {post.interactions == null
-                      ? `${formatInt(post.shares)} compartidos · interacciones pendientes de permiso`
+                      ? `${formatInt(post.shares)} compartidos`
                       : `${formatInt(post.interactions)} interacciones`}
-                    {post.permalink && (
-                      <>
-                        {" · "}
-                        <a href={post.permalink} target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline">
-                          Ver publicación
-                        </a>
-                      </>
-                    )}
-                  </p>
+                  </span>
                 </div>
+                {post.permalink ? (
+                  <iframe
+                    src={`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(post.permalink)}&show_text=true&width=500`}
+                    title={`Publicación ${i + 1} de Facebook`}
+                    loading="lazy"
+                    allowFullScreen
+                    className="h-[520px] w-full border-0"
+                  />
+                ) : (
+                  <p className="p-5 text-ink">{post.message ?? "Publicación sin texto"}</p>
+                )}
               </li>
             ))}
           </ol>
