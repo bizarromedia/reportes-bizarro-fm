@@ -4,31 +4,31 @@ type Props = {
   label: string;
   value: string;
   variation: number | null;
+  /** Texto que se muestra cuando no hay variación (por defecto "Sin dato previo"). */
+  note?: string;
 };
 
-export function KpiCard({ label, value, variation }: Props) {
+export function KpiCard({ label, value, variation, note }: Props) {
   const hasVariation = variation !== null;
   const isUp = hasVariation && variation >= 0;
 
   return (
-    <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-      <p className="text-sm font-medium text-slate-500">{label}</p>
-      <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{value}</p>
+    <article className="panel p-5">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">{label}</p>
+      <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">{value}</p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-        {hasVariation ? (
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+        {hasVariation && (
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium ${
-              isUp ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
+            className={`inline-flex items-center gap-1 px-2 py-0.5 font-bold text-paper ${
+              isUp ? "bg-ink" : "bg-brand"
             }`}
           >
             <span aria-hidden>{isUp ? "▲" : "▼"}</span>
             {formatPercent(variation)}
           </span>
-        ) : (
-          <span className="text-slate-400">Sin dato previo</span>
         )}
-        {hasVariation && <span className="text-slate-400">vs semana anterior</span>}
+        <span className="text-ink/60">{hasVariation ? "vs semana anterior" : note ?? "Sin dato previo"}</span>
       </div>
     </article>
   );

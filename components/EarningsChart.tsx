@@ -16,13 +16,13 @@ export function EarningsChart({ data, color, currency }: Props) {
   return (
     <div>
       <div className="mb-4">
-        <h3 className="font-semibold text-slate-900">Ingresos semanales de AdSense</h3>
+        <h3 className="font-black uppercase tracking-wide text-ink">Ingresos semanales de AdSense</h3>
         <p className="text-sm text-slate-500">Ingresos estimados por semana ({currency})</p>
       </div>
 
       <ResponsiveContainer width="100%" height={260}>
         <BarChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d4" vertical={false} />
           <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
           <YAxis
             tick={{ fontSize: 12, fill: "#64748b" }}
@@ -34,7 +34,7 @@ export function EarningsChart({ data, color, currency }: Props) {
           <Tooltip
             formatter={(value) => [money(Number(value), currency), "Ingresos"]}
             labelFormatter={(label) => `Semana del ${label}`}
-            contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 13 }}
+            contentStyle={{ borderRadius: 12, border: "1px solid #d4d4d4", fontSize: 13 }}
             cursor={{ fill: "#f1f5f9" }}
           />
           <Bar dataKey="earnings" name="Ingresos" fill={color} radius={[6, 6, 0, 0]} maxBarSize={36} animationDuration={600} />

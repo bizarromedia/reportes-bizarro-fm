@@ -34,7 +34,7 @@ export function TrafficChart({ data, color }: Props) {
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-semibold text-slate-900">Evolución del tráfico web</h3>
+          <h3 className="font-black uppercase tracking-wide text-ink">Evolución del tráfico web</h3>
           <p className="text-sm text-slate-500">Arrastra el selector inferior para acotar el periodo</p>
         </div>
         <div role="tablist" className="inline-flex rounded-lg bg-slate-100 p-1 text-sm">
@@ -62,7 +62,7 @@ export function TrafficChart({ data, color }: Props) {
               <stop offset="100%" stopColor={color} stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d4" vertical={false} />
           <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
           <YAxis
             tick={{ fontSize: 12, fill: "#64748b" }}
@@ -74,7 +74,7 @@ export function TrafficChart({ data, color }: Props) {
           <Tooltip
             formatter={(value) => [config.format(Number(value)), config.label]}
             labelFormatter={(label) => `Semana del ${label}`}
-            contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 13 }}
+            contentStyle={{ borderRadius: 12, border: "1px solid #d4d4d4", fontSize: 13 }}
           />
           <Area
             key={metric}

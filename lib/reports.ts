@@ -78,6 +78,9 @@ export function buildEarningsKpi(reports: WeeklyReport[]) {
     current: latest?.ad_earnings ?? null,
     variation: percentChange(latest?.ad_earnings ?? null, previous?.ad_earnings ?? null),
     currency: latest?.ad_currency ?? "MXN",
+    /** Suma de ingresos de todas las semanas cargadas del año. */
+    yearTotal: reports.reduce((sum, r) => sum + (r.ad_earnings ?? 0), 0),
+    weeksWithData: reports.filter((r) => r.ad_earnings != null).length,
   };
 }
 

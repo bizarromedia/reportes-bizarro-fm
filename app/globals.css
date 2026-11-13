@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f6fa;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --background: #ededed;
+  --foreground: #1d1d1b;
+  --muted: #6e6e6e;
+  --paper: #ffffff;
+  --ink: #1d1d1b;
   /* Se sobrescribe por cliente desde app/[client]/page.tsx (marca blanca). */
-  --brand: #7c3aed;
+  --brand: #a84b06;
 }
 
 @theme inline {
   --color-brand: var(--brand);
-  --font-sans: var(--font-geist-sans);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --font-sans: var(--font-libre-franklin);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Panel del minimalismo audaz: fondo blanco, borde negro grueso, sin sombras ni radios. */
+.panel {
+  background: var(--paper);
+  border: 2px solid var(--ink);
 }

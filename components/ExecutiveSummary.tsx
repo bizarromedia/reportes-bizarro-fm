@@ -5,15 +5,12 @@ type Props = {
 
 export function ExecutiveSummary({ summary, weekLabel }: Props) {
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-      <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-brand" />
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-slate-900">Resumen ejecutivo</h2>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-          Semana del {weekLabel}
-        </span>
+    <section className="panel p-6 sm:p-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-ink pb-4">
+        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Resumen ejecutivo</h2>
+        <span className="text-sm font-bold text-brand">Semana del {weekLabel}</span>
       </div>
-      <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-700">
+      <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-ink">
         {summary?.trim() || "Todavía no hay resumen generado para esta semana."}
       </p>
     </section>

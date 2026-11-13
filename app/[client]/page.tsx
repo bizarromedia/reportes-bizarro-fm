@@ -82,12 +82,12 @@ export default async function ClientDashboard({ params }: Props) {
         ))}
       </section>
 
-      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+      <section className="panel p-5 sm:p-6">
         <UsersLineChart data={chartData} color={brand.primary} year={year} />
       </section>
 
       <section aria-label="Búsqueda orgánica" className="space-y-6">
-        <h2 className="text-lg font-semibold text-slate-900">Búsqueda orgánica (Search Console)</h2>
+        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Búsqueda orgánica (Search Console)</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {searchKpis.map((kpi) => (
             <KpiCard
@@ -98,23 +98,31 @@ export default async function ClientDashboard({ params }: Props) {
             />
           ))}
         </div>
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+        <div className="panel p-5 sm:p-6">
           <SearchChart data={chartData} clicksColor={brand.primary} ctrColor={brand.secondary} />
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+      <section className="panel p-5 sm:p-6">
         <TrafficChart data={chartData} color={brand.primary} />
       </section>
 
       <section aria-label="Ingresos" className="space-y-6">
-        <h2 className="text-lg font-semibold text-slate-900">Ingresos (AdSense)</h2>
-        <KpiCard
-          label="Ingresos de la semana"
-          value={earnings.current == null ? "—" : money(earnings.current, earnings.currency)}
-          variation={earnings.variation}
-        />
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Ingresos (AdSense)</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <KpiCard
+            label="Ingresos de la semana"
+            value={earnings.current == null ? "—" : money(earnings.current, earnings.currency)}
+            variation={earnings.variation}
+          />
+          <KpiCard
+            label={`Ingresos del año · ${year}`}
+            value={money(earnings.yearTotal, earnings.currency)}
+            variation={null}
+            note={`Acumulado en ${earnings.weeksWithData} ${earnings.weeksWithData === 1 ? "semana" : "semanas"}`}
+          />
+        </div>
+        <div className="panel p-5 sm:p-6">
           <EarningsChart data={chartData} color={brand.secondary} currency={earnings.currency} />
         </div>
       </section>
@@ -145,7 +153,7 @@ function Header({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo} alt={brandName} className="h-14 w-auto sm:h-16" />
         )}
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+        <h1 className="text-2xl font-black uppercase leading-none tracking-tight text-ink sm:text-4xl lg:text-5xl">
           Reporte semanal del sitio web
         </h1>
       </div>

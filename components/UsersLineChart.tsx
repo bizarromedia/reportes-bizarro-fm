@@ -22,13 +22,13 @@ export function UsersLineChart({ data, color, year }: Props) {
   return (
     <div>
       <div className="mb-4">
-        <h3 className="font-semibold text-slate-900">Usuarios activos por semana · {year}</h3>
+        <h3 className="font-black uppercase tracking-wide text-ink">Usuarios activos por semana · {year}</h3>
         <p className="text-sm text-slate-500">Una línea por semana con datos de GA4</p>
       </div>
 
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d4" vertical={false} />
           <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
           <YAxis
             tick={{ fontSize: 12, fill: "#64748b" }}
@@ -40,7 +40,7 @@ export function UsersLineChart({ data, color, year }: Props) {
           <Tooltip
             formatter={(value) => [formatInt(Number(value)), "Usuarios"]}
             labelFormatter={(label) => `Semana del ${label}`}
-            contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 13 }}
+            contentStyle={{ borderRadius: 12, border: "1px solid #d4d4d4", fontSize: 13 }}
           />
           <Line
             type="linear"
