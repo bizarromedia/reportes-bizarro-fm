@@ -1,12 +1,15 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { KpiCard } from "@/components/KpiCard";
 import { ReachEngagementChart } from "@/components/ReachEngagementChart";
 import { TrafficChart } from "@/components/TrafficChart";
+import { UsersLineChart } from "@/components/UsersLineChart";
+import { SearchChart } from "@/components/SearchChart";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
-import { buildKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
+import { buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
 import type { Kpi } from "@/lib/types";
 
 type Props = {
@@ -22,8 +25,17 @@ function formatKpiValue(kpi: Kpi): string {
   return kpi.key === "avg_time_on_site_seconds" ? formatDuration(kpi.current) : formatInt(kpi.current);
 }
 
+function formatSearchValue(value: number | null, kind: "int" | "percent" | "position"): string {
+  if (value == null) return "—";
+  if (kind === "int") return formatInt(value);
+  if (kind === "percent") return `${value.toLocaleString("es-ES", { maximumFractionDigits: 2 })}%`;
+  return value.toLocaleString("es-ES", { maximumFractionDigits: 1 });
+}
+
 export default async function ClientDashboard({ params }: Props) {
   const { client } = await params;
+  // Fuerza render en cada petición: el año actual depende del momento de la consulta.
+  await connection();
   const brand = getBrand(client);
   const year = new Date().getUTCFullYear();
   const reports = await getWeeklyReports(client, year);
@@ -46,6 +58,7 @@ export default async function ClientDashboard({ params }: Props) {
 
   const latest = reports.at(-1)!;
   const kpis = buildKpis(reports);
+  const searchKpis = buildSearchKpis(reports);
   const chartData = toChartPoints(reports);
 
   return (
@@ -63,6 +76,27 @@ export default async function ClientDashboard({ params }: Props) {
             variation={kpi.variation}
           />
         ))}
+      </section>
+
+      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+        <UsersLineChart data={chartData} color={brand.primary} year={year} />
+      </section>
+
+      <section aria-label="Búsqueda orgánica" className="space-y-6">
+        <h2 className="text-lg font-semibold text-slate-900">Búsqueda orgánica (Search Console)</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {searchKpis.map((kpi) => (
+            <KpiCard
+              key={kpi.label}
+              label={kpi.label}
+              value={formatSearchValue(kpi.current, kpi.kind)}
+              variation={kpi.variation}
+            />
+          ))}
+        </div>
+        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+          <SearchChart data={chartData} clicksColor={brand.primary} ctrColor={brand.secondary} />
+        </div>
       </section>
 
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
@@ -85,12 +119,22 @@ export default async function ClientDashboard({ params }: Props) {
   );
 }
 
-function Header({ brandName, year, weeks }: { brandName: string; year: number; weeks: number }) {
+function Header({
+  brandName,
+  logo,
+  year,
+  weeks,
+}: {
+  brandName: string;
+  logo?: string;
+  year: number;
+  weeks: number;
+}) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4">
+    <header className="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <p className="text-sm font-medium text-brand">Reporte semanal de marketing</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">{brandName}</h1>
+        <p className="text-sm font-bold uppercase tracking-widest text-brand">{brandName.split(" ")[0]}</p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Reporte semanal del sitio web</h1>
       </div>
       <p className="text-sm text-slate-500">
         {year} · {weeks} {weeks === 1 ? "semana" : "semanas"}

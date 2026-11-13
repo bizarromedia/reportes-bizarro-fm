@@ -14,8 +14,9 @@ export type Brand = {
 export const BRANDS: Record<string, Brand> = {
   "bizarro-fm": {
     name: "Bizarro FM",
-    primary: "#7c3aed",
-    secondary: "#f59e0b",
+    // Paleta del reporte de referencia de Bizarro FM (naranja de acento y gris neutro).
+    primary: "#A84B06",
+    secondary: "#9A9A9A",
   },
 };
 

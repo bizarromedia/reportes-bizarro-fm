@@ -11,6 +11,9 @@ export type WeekSnapshot = {
   social_reach: number | null;
   social_interactions: number | null;
   followers: number | null;
+  search_clicks: number | null;
+  search_impressions: number | null;
+  search_avg_position: number | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */
@@ -39,6 +42,9 @@ export async function generateExecutiveSummary(
         previous?.social_interactions,
       ),
       seguidores: pickMetric(current.followers, previous?.followers),
+      busqueda_clics: pickMetric(current.search_clicks, previous?.search_clicks),
+      busqueda_impresiones: pickMetric(current.search_impressions, previous?.search_impressions),
+      busqueda_posicion_media: pickMetric(current.search_avg_position, previous?.search_avg_position),
     },
   };
 

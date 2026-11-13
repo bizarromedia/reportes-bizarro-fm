@@ -10,6 +10,12 @@ export type WeeklyReport = {
   social_interactions: number | null;
   followers: number | null;
   ai_summary: string | null;
+  /** Search Console: clics orgánicos de la semana. */
+  search_clicks: number | null;
+  /** Search Console: impresiones (apariciones en resultados) de la semana. */
+  search_impressions: number | null;
+  /** Search Console: posición media en resultados (menor es mejor). */
+  search_avg_position: number | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds" | "social_reach" | "followers";
@@ -31,4 +37,8 @@ export type ChartPoint = {
   timeOnSite: number;
   reach: number;
   interactions: number;
+  clicks: number;
+  impressions: number;
+  /** CTR en porcentaje: clics / impresiones * 100. */
+  ctr: number;
 };

@@ -11,7 +11,7 @@ export async function getWeeklyReports(
   const { data, error } = await getSupabase()
     .from(REPORTS_TABLE)
     .select(
-      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary",
+      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary, search_clicks, search_impressions, search_avg_position",
     )
     .eq("client_slug", clientSlug)
     .gte("week_start", `${year}-01-01`)
@@ -59,7 +59,52 @@ export function toChartPoints(reports: WeeklyReport[]): ChartPoint[] {
     timeOnSite: r.avg_time_on_site_seconds ?? 0,
     reach: r.social_reach ?? 0,
     interactions: r.social_interactions ?? 0,
+    clicks: r.search_clicks ?? 0,
+    impressions: r.search_impressions ?? 0,
+    ctr: ctrPercent(r.search_clicks, r.search_impressions) ?? 0,
   }));
+}
+
+/** CTR en porcentaje a partir de clics e impresiones. Null si no hay impresiones. */
+export function ctrPercent(clicks: number | null, impressions: number | null): number | null {
+  if (clicks == null || impressions == null || impressions === 0) return null;
+  return (clicks / impressions) * 100;
+}
+
+/** KPIs de búsqueda orgánica: última semana frente a la anterior. */
+export function buildSearchKpis(reports: WeeklyReport[]) {
+  const latest = reports.at(-1);
+  const previous = reports.at(-2);
+  const latestCtr = latest ? ctrPercent(latest.search_clicks, latest.search_impressions) : null;
+  const prevCtr = previous ? ctrPercent(previous.search_clicks, previous.search_impressions) : null;
+
+  return [
+    {
+      label: "Clics de búsqueda",
+      current: latest?.search_clicks ?? null,
+      variation: percentChange(latest?.search_clicks ?? null, previous?.search_clicks ?? null),
+      kind: "int" as const,
+    },
+    {
+      label: "Impresiones",
+      current: latest?.search_impressions ?? null,
+      variation: percentChange(latest?.search_impressions ?? null, previous?.search_impressions ?? null),
+      kind: "int" as const,
+    },
+    {
+      label: "CTR",
+      current: latestCtr,
+      variation: percentChange(latestCtr, prevCtr),
+      kind: "percent" as const,
+    },
+    {
+      label: "Posición media",
+      current: latest?.search_avg_position ?? null,
+      // En posición, bajar es mejorar; la variación se muestra tal cual.
+      variation: percentChange(latest?.search_avg_position ?? null, previous?.search_avg_position ?? null),
+      kind: "position" as const,
+    },
+  ];
 }
 
 const weekFormatter = new Intl.DateTimeFormat("es-ES", {
