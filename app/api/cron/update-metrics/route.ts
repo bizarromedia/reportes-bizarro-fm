@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { verifyCronRequest } from "@/lib/cron-auth";
 import { generateExecutiveSummary, type WeekSnapshot } from "@/lib/executive-summary";
 import { fetchAdsenseWeek } from "@/lib/adsense";
+import { fetchFacebookFollowers } from "@/lib/facebook";
 import { fetchGaWeek } from "@/lib/google-analytics";
 import { fetchSearchConsoleWeek } from "@/lib/search-console";
 import { REPORTS_TABLE } from "@/lib/reports";
@@ -40,10 +41,11 @@ export async function GET(request: NextRequest) {
     const supabase = getSupabaseAdmin();
 
     // 1) Google Analytics y Search Console (en paralelo)
-    const [ga, search, ads] = await Promise.all([
+    const [ga, search, ads, fb] = await Promise.all([
       fetchGaWeek(weekStart, weekEnd),
       fetchSearchConsoleWeek(weekStart, weekEnd),
       fetchAdsenseWeek(weekStart, weekEnd),
+      fetchFacebookFollowers(),
     ]);
 
     // 2) Histórico guardado: semana actual (si ya existe) y la anterior.
@@ -76,6 +78,7 @@ export async function GET(request: NextRequest) {
       search_avg_position: search.avgPosition,
       ad_earnings: ads.earnings,
       ad_currency: ads.currency,
+      fb_followers: fb.followers,
     };
 
     // 3) Resumen con Claude y guardado

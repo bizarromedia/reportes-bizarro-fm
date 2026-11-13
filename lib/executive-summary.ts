@@ -16,6 +16,7 @@ export type WeekSnapshot = {
   search_avg_position: number | null;
   ad_earnings: number | null;
   ad_currency?: string | null;
+  fb_followers?: number | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */
