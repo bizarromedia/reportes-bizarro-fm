@@ -9,7 +9,7 @@ const libreFranklin = Libre_Franklin({
 });
 
 export const metadata: Metadata = {
-  title: "Métricas semanales de Bizarro FM",
+  title: "Alcance semanal de Bizarro FM",
   description: "Alcance semanal de Bizarro FM: usuarios, búsqueda orgánica, ingresos de AdSense y resumen ejecutivo.",
   robots: { index: false, follow: false },
 };
