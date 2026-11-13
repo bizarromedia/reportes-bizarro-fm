@@ -9,14 +9,14 @@ const libreFranklin = Libre_Franklin({
 });
 
 export const metadata: Metadata = {
-  title: "Reporte de marketing",
+  title: "Métricas semanales de Bizarro FM",
   description: "Reporte semanal de marketing: usuarios, búsqueda orgánica, ingresos de AdSense y resumen ejecutivo.",
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${libreFranklin.variable} h-full antialiased`}>
+    <html lang="es-MX" className={`${libreFranklin.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

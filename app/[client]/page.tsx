@@ -23,7 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { client } = await params;
   const name = getBrand(client).name;
   return {
-    title: `${name} · Reporte semanal`,
+    title: "Métricas semanales de Bizarro FM",
+    alternates: { canonical: `https://reportes.bizarro.fm/${client}` },
+    openGraph: {
+      title: "Métricas semanales de Bizarro FM",
+      url: `https://reportes.bizarro.fm/${client}`,
+    },
     description: `Reporte semanal de ${name}: usuarios, tiempo en el sitio, búsqueda orgánica, ingresos de AdSense y resumen ejecutivo.`,
   };
 }
@@ -38,8 +43,8 @@ const money = (value: number, currency: string) =>
 function formatSearchValue(value: number | null, kind: "int" | "percent" | "position"): string {
   if (value == null) return "—";
   if (kind === "int") return formatInt(value);
-  if (kind === "percent") return `${value.toLocaleString("es-ES", { maximumFractionDigits: 2 })}%`;
-  return value.toLocaleString("es-ES", { maximumFractionDigits: 1 });
+  if (kind === "percent") return `${value.toLocaleString("es-MX", { maximumFractionDigits: 2 })}%`;
+  return value.toLocaleString("es-MX", { maximumFractionDigits: 1 });
 }
 
 export default async function ClientDashboard({ params }: Props) {

@@ -120,7 +120,7 @@ export function buildSearchKpis(reports: WeeklyReport[]) {
   ];
 }
 
-const weekFormatter = new Intl.DateTimeFormat("es-ES", {
+const weekFormatter = new Intl.DateTimeFormat("es-MX", {
   day: "numeric",
   month: "short",
   timeZone: "UTC",

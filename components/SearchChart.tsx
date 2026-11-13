@@ -23,7 +23,7 @@ type Props = {
   ctrColor: string;
 };
 
-const formatPercent = (v: number) => `${v.toLocaleString("es-ES", { maximumFractionDigits: 2 })}%`;
+const formatPercent = (v: number) => `${v.toLocaleString("es-MX", { maximumFractionDigits: 2 })}%`;
 
 export function SearchChart({ data, clicksColor, ctrColor }: Props) {
   const [hidden, setHidden] = useState<Record<SeriesKey, boolean>>({ clicks: false, ctr: false });
@@ -33,7 +33,7 @@ export function SearchChart({ data, clicksColor, ctrColor }: Props) {
     <div>
       <div className="mb-4">
         <h3 className="font-black uppercase tracking-wide text-ink">Clics y CTR de búsqueda</h3>
-        <p className="text-sm text-slate-500">Search Console · pulsa la leyenda para mostrar u ocultar una serie</p>
+        <p className="text-sm text-slate-500">Search Console · da clic en la leyenda para mostrar u ocultar una serie</p>
       </div>
 
       <ResponsiveContainer width="100%" height={300}>

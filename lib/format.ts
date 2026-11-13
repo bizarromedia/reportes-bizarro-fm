@@ -1,4 +1,4 @@
-const intFormatter = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
+const intFormatter = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
 
 export function formatInt(value: number | null): string {
   return value == null ? "—" : intFormatter.format(value);
@@ -16,5 +16,5 @@ export function formatDuration(seconds: number | null): string {
 export function formatPercent(value: number | null): string {
   if (value == null) return "—";
   const sign = value > 0 ? "+" : "";
-  return `${sign}${value.toLocaleString("es-ES", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}%`;
+  return `${sign}${value.toLocaleString("es-MX", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}%`;
 }
