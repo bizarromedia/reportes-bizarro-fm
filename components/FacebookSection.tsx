@@ -51,6 +51,20 @@ export function FacebookSection({ reach, interactions, topPosts }: Props) {
                       : `${formatInt(post.interactions)} interacciones`}
                   </span>
                 </div>
+                <dl className="grid grid-cols-3 border-b-2 border-ink text-center">
+                  <div className="py-3">
+                    <dt className="text-xs font-bold uppercase tracking-[0.12em] text-ink/60">Me gusta</dt>
+                    <dd className="text-xl font-black text-ink">{post.likes == null ? "—" : formatInt(post.likes)}</dd>
+                  </div>
+                  <div className="border-x-2 border-ink py-3">
+                    <dt className="text-xs font-bold uppercase tracking-[0.12em] text-ink/60">Comentarios</dt>
+                    <dd className="text-xl font-black text-ink">{post.comments == null ? "—" : formatInt(post.comments)}</dd>
+                  </div>
+                  <div className="py-3">
+                    <dt className="text-xs font-bold uppercase tracking-[0.12em] text-ink/60">Compartidos</dt>
+                    <dd className="text-xl font-black text-ink">{formatInt(post.shares)}</dd>
+                  </div>
+                </dl>
                 {post.permalink ? (
                   <iframe
                     src={`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(post.permalink)}&show_text=true&width=500`}

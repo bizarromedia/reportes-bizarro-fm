@@ -24,6 +24,10 @@ export type FacebookTopPost = {
   id: string;
   message: string | null;
   permalink: string | null;
+  /** Me gusta; null si no hay permiso para leerlos. */
+  likes: number | null;
+  /** Comentarios; null si no hay permiso para leerlos. */
+  comments: number | null;
   /** Likes + comentarios + compartidos; null si no hay permisos para leerlos. */
   interactions: number | null;
   shares: number;
@@ -73,22 +77,18 @@ export async function fetchFacebookWeek(startDate: string, endDate: string): Pro
   }
   if (!postsRes.ok || !posts.data) throw new Error(`Facebook posts: ${posts.error?.message ?? "sin datos"}`);
 
-  const reactions = new Map<string, number>();
-  if (withReactions) {
-    for (const p of posts.data) {
-      reactions.set(p.id, (p.likes?.summary?.total_count ?? 0) + (p.comments?.summary?.total_count ?? 0));
-    }
-  }
-
   const topPosts: FacebookTopPost[] = posts.data.map((p) => {
     const shares = p.shares?.count ?? 0;
-    const base = withReactions ? reactions.get(p.id) ?? 0 : null;
+    const likes = withReactions ? p.likes?.summary?.total_count ?? 0 : null;
+    const comments = withReactions ? p.comments?.summary?.total_count ?? 0 : null;
     return {
       id: p.id,
       message: p.message ? p.message.slice(0, 140) : null,
       permalink: p.permalink_url ?? null,
-      interactions: base == null ? null : base + shares,
+      likes,
+      comments,
       shares,
+      interactions: likes == null || comments == null ? null : likes + comments + shares,
     };
   });
 
