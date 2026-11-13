@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { verifyCronRequest } from "@/lib/cron-auth";
 import { generateExecutiveSummary, type WeekSnapshot } from "@/lib/executive-summary";
 import { fetchAdsenseWeek } from "@/lib/adsense";
-import { fetchFacebookFollowers } from "@/lib/facebook";
+import { fetchFacebookFollowers, fetchFacebookWeek } from "@/lib/facebook";
 import { fetchGaWeek } from "@/lib/google-analytics";
 import { fetchSearchConsoleWeek } from "@/lib/search-console";
 import { REPORTS_TABLE } from "@/lib/reports";
@@ -47,6 +47,11 @@ export async function GET(request: NextRequest) {
       fetchAdsenseWeek(weekStart, weekEnd),
       fetchFacebookFollowers(),
     ]);
+    // Facebook semanal (publicaciones, alcance). Si falla, se guarda sin estos datos.
+    const fbWeek = await fetchFacebookWeek(weekStart, weekEnd).catch((err) => {
+      console.error("[cron/facebook-week]", err instanceof Error ? err.message : err);
+      return null;
+    });
 
     // 2) Histórico guardado: semana actual (si ya existe) y la anterior.
     const { data, error: readError } = await supabase
@@ -79,6 +84,8 @@ export async function GET(request: NextRequest) {
       ad_earnings: ads.earnings,
       ad_currency: ads.currency,
       fb_followers: fb.followers,
+      fb_reach: fbWeek?.reach ?? null,
+      fb_interactions: fbWeek?.interactions ?? null,
     };
 
     // 3) Resumen con Claude y guardado
@@ -87,7 +94,7 @@ export async function GET(request: NextRequest) {
     const { error: writeError } = await supabase
       .from(REPORTS_TABLE)
       .upsert(
-        { client_slug: clientSlug, ...snapshot, ai_summary },
+        { client_slug: clientSlug, ...snapshot, ai_summary, fb_top_posts: fbWeek?.topPosts ?? null },
         { onConflict: "client_slug,week_start" },
       );
 

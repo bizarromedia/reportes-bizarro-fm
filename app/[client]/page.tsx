@@ -8,6 +8,7 @@ import { UsersLineChart } from "@/components/UsersLineChart";
 import { SearchChart } from "@/components/SearchChart";
 import { EarningsChart } from "@/components/EarningsChart";
 import { SocialCards } from "@/components/SocialCards";
+import { FacebookSection } from "@/components/FacebookSection";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
 import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
@@ -136,6 +137,11 @@ export default async function ClientDashboard({ params }: Props) {
       <section aria-label="Redes sociales" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Redes sociales</h2>
         <SocialCards facebookFollowers={latest.fb_followers} />
+      </section>
+
+      <section aria-label="Facebook" className="space-y-6">
+        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Facebook</h2>
+        <FacebookSection reach={latest.fb_reach} interactions={latest.fb_interactions} topPosts={latest.fb_top_posts} />
       </section>
 
       <p className="text-center text-xs text-slate-400">
