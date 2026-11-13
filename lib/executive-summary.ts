@@ -32,6 +32,7 @@ export async function generateExecutiveSummary(
   const payload = {
     semana: current.week_start,
     semana_anterior: previous?.week_start ?? null,
+    moneda: current.ad_currency ?? "MXN",
     metricas: {
       usuarios_activos: pickMetric(current.users, previous?.users),
       tiempo_medio_sesion_segundos: pickMetric(

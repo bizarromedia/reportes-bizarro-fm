@@ -13,6 +13,7 @@ export const BIZARRO_VOICE = {
   rules: [
     "Escribe exactamente 3 viñetas, cada una de máximo 25 palabras.",
     "Cita las cifras tal como se te dan (usa el separador de miles y el signo %).",
+    "Los montos de dinero van en la moneda indicada en el campo `moneda` (no la cambies ni la supongas).",
     "No inventes datos, causas ni comparativas que no estén en la información proporcionada.",
     "No propongas metas numéricas ni objetivos (p. ej. 'recuperar X segundos') que no vengan en los datos.",
     "No atribuyas causas a las variaciones (p. ej. 'fricción en navegación'); describe el cambio y su magnitud.",
