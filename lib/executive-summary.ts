@@ -14,6 +14,8 @@ export type WeekSnapshot = {
   search_clicks: number | null;
   search_impressions: number | null;
   search_avg_position: number | null;
+  ad_earnings: number | null;
+  ad_currency?: string | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */
@@ -36,6 +38,7 @@ export async function generateExecutiveSummary(
         current.avg_time_on_site_seconds,
         previous?.avg_time_on_site_seconds,
       ),
+      ingresos_adsense: pickMetric(current.ad_earnings, previous?.ad_earnings),
       busqueda_clics: pickMetric(current.search_clicks, previous?.search_clicks),
       busqueda_impresiones: pickMetric(current.search_impressions, previous?.search_impressions),
       busqueda_posicion_media: pickMetric(current.search_avg_position, previous?.search_avg_position),

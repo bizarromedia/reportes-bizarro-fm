@@ -16,6 +16,9 @@ export type WeeklyReport = {
   search_impressions: number | null;
   /** Search Console: posición media en resultados (menor es mejor). */
   search_avg_position: number | null;
+  /** AdSense: ingresos estimados de la semana (en la moneda de la cuenta). */
+  ad_earnings: number | null;
+  ad_currency: string | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";
@@ -41,4 +44,5 @@ export type ChartPoint = {
   impressions: number;
   /** CTR en porcentaje: clics / impresiones * 100. */
   ctr: number;
+  earnings: number;
 };

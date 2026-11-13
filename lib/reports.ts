@@ -11,7 +11,7 @@ export async function getWeeklyReports(
   const { data, error } = await getSupabase()
     .from(REPORTS_TABLE)
     .select(
-      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary, search_clicks, search_impressions, search_avg_position",
+      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary, search_clicks, search_impressions, search_avg_position, ad_earnings, ad_currency",
     )
     .eq("client_slug", clientSlug)
     .gte("week_start", `${year}-01-01`)
@@ -60,6 +60,7 @@ export function toChartPoints(reports: WeeklyReport[]): ChartPoint[] {
     clicks: r.search_clicks ?? 0,
     impressions: r.search_impressions ?? 0,
     ctr: ctrPercent(r.search_clicks, r.search_impressions) ?? 0,
+    earnings: r.ad_earnings ?? 0,
   }));
 }
 
@@ -67,6 +68,17 @@ export function toChartPoints(reports: WeeklyReport[]): ChartPoint[] {
 export function ctrPercent(clicks: number | null, impressions: number | null): number | null {
   if (clicks == null || impressions == null || impressions === 0) return null;
   return (clicks / impressions) * 100;
+}
+
+/** KPIs de ingresos: última semana frente a la anterior. */
+export function buildEarningsKpi(reports: WeeklyReport[]) {
+  const latest = reports.at(-1);
+  const previous = reports.at(-2);
+  return {
+    current: latest?.ad_earnings ?? null,
+    variation: percentChange(latest?.ad_earnings ?? null, previous?.ad_earnings ?? null),
+    currency: latest?.ad_currency ?? "MXN",
+  };
 }
 
 /** KPIs de búsqueda orgánica: última semana frente a la anterior. */

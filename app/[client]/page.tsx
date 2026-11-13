@@ -6,9 +6,10 @@ import { KpiCard } from "@/components/KpiCard";
 import { TrafficChart } from "@/components/TrafficChart";
 import { UsersLineChart } from "@/components/UsersLineChart";
 import { SearchChart } from "@/components/SearchChart";
+import { EarningsChart } from "@/components/EarningsChart";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
-import { buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
+import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
 import type { Kpi } from "@/lib/types";
 
 type Props = {
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function formatKpiValue(kpi: Kpi): string {
   return kpi.key === "avg_time_on_site_seconds" ? formatDuration(kpi.current) : formatInt(kpi.current);
 }
+
+const money = (value: number, currency: string) =>
+  new Intl.NumberFormat("es-MX", { style: "currency", currency, maximumFractionDigits: 2 }).format(value);
 
 function formatSearchValue(value: number | null, kind: "int" | "percent" | "position"): string {
   if (value == null) return "—";
@@ -58,6 +62,7 @@ export default async function ClientDashboard({ params }: Props) {
   const latest = reports.at(-1)!;
   const kpis = buildKpis(reports);
   const searchKpis = buildSearchKpis(reports);
+  const earnings = buildEarningsKpi(reports);
   const chartData = toChartPoints(reports);
 
   return (
@@ -100,6 +105,18 @@ export default async function ClientDashboard({ params }: Props) {
 
       <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
         <TrafficChart data={chartData} color={brand.primary} />
+      </section>
+
+      <section aria-label="Ingresos" className="space-y-6">
+        <h2 className="text-lg font-semibold text-slate-900">Ingresos (AdSense)</h2>
+        <KpiCard
+          label="Ingresos de la semana"
+          value={earnings.current == null ? "—" : money(earnings.current, earnings.currency)}
+          variation={earnings.variation}
+        />
+        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+          <EarningsChart data={chartData} color={brand.secondary} currency={earnings.currency} />
+        </div>
       </section>
 
       <p className="text-center text-xs text-slate-400">

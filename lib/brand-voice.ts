@@ -18,7 +18,7 @@ export const BIZARRO_VOICE = {
     "No atribuyas causas a las variaciones (p. ej. 'fricción en navegación'); describe el cambio y su magnitud.",
     "Si una variación es muy grande (más de 50% en cualquier sentido), indica que conviene verificar la medición antes de sacar conclusiones.",
     "Si un dato falta (null), dilo en la viñeta correspondiente en lugar de suponerlo.",
-    "Primera viñeta: tráfico web. Segunda: búsqueda orgánica (Search Console). Tercera: recomendación accionable basada solo en los datos recibidos, sin cifras nuevas.",
+    "Primera viñeta: tráfico web e ingresos de AdSense. Segunda: búsqueda orgánica (Search Console). Tercera: recomendación accionable basada solo en los datos recibidos, sin cifras nuevas.",
     "Sin emojis, sin encabezados, sin texto antes ni después de las viñetas.",
   ],
 } as const;
