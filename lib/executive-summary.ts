@@ -22,6 +22,9 @@ export type WeekSnapshot = {
   ig_followers?: number | null;
   ig_reach?: number | null;
   ig_interactions?: number | null;
+  threads_followers?: number | null;
+  threads_views?: number | null;
+  threads_interactions?: number | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */

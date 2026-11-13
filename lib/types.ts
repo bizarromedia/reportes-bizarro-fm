@@ -29,6 +29,10 @@ export type WeeklyReport = {
   ig_reach: number | null;
   ig_interactions: number | null;
   ig_top_posts: { id: string; permalink: string | null; caption: string | null; likes: number; comments: number; interactions: number }[] | null;
+  threads_followers: number | null;
+  threads_views: number | null;
+  threads_interactions: number | null;
+  threads_top_posts: { id: string; permalink: string | null; text: string | null; likes: number; replies: number; reposts: number; quotes: number; interactions: number }[] | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";

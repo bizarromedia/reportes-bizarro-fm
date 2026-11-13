@@ -11,14 +11,16 @@ type Network = {
 export function SocialCards({
   facebookFollowers,
   instagramFollowers,
+  threadsFollowers,
 }: {
   facebookFollowers: number | null;
   instagramFollowers: number | null;
+  threadsFollowers: number | null;
 }) {
   const networks: Network[] = [
     { name: "Facebook", icon: siFacebook, followers: facebookFollowers },
     { name: "Instagram", icon: siInstagram, followers: instagramFollowers },
-    { name: "Threads", icon: siThreads, followers: null },
+    { name: "Threads", icon: siThreads, followers: threadsFollowers },
     { name: "X", icon: siX, followers: null },
     { name: "TikTok", icon: siTiktok, followers: null },
     { name: "YouTube", icon: siYoutube, followers: null },
