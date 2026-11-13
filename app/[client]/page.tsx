@@ -18,7 +18,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { client } = await params;
-  return { title: `${getBrand(client).name} · Reporte semanal` };
+  const name = getBrand(client).name;
+  return {
+    title: `${name} · Reporte semanal`,
+    description: `Reporte semanal de ${name}: usuarios, tiempo en el sitio, búsqueda orgánica, ingresos de AdSense y resumen ejecutivo.`,
+  };
 }
 
 function formatKpiValue(kpi: Kpi): string {
@@ -128,7 +132,7 @@ export default async function ClientDashboard({ params }: Props) {
       </section>
 
       <p className="text-center text-xs text-slate-400">
-        Última semana cargada: {formatWeekLabel(latest.week_start)} · Datos de Supabase
+        Última semana cargada: {formatWeekLabel(latest.week_start)} · Propiedad de Bizarro Media
       </p>
     </main>
   );

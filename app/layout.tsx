@@ -10,7 +10,7 @@ const libreFranklin = Libre_Franklin({
 
 export const metadata: Metadata = {
   title: "Reporte de marketing",
-  description: "Dashboard semanal de marketing (marca blanca).",
+  description: "Reporte semanal de marketing: usuarios, búsqueda orgánica, ingresos de AdSense y resumen ejecutivo.",
   robots: { index: false, follow: false },
 };
 
