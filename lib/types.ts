@@ -25,6 +25,10 @@ export type WeeklyReport = {
   fb_interactions: number | null;
   /** Top 3 publicaciones de la semana (JSON). */
   fb_top_posts: { id: string; message: string | null; permalink: string | null; likes: number | null; comments: number | null; shares: number; interactions: number | null }[] | null;
+  ig_followers: number | null;
+  ig_reach: number | null;
+  ig_interactions: number | null;
+  ig_top_posts: { id: string; permalink: string | null; caption: string | null; likes: number; comments: number; interactions: number }[] | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";

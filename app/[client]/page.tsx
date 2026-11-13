@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { siGoogleadsense, siGooglesearchconsole } from "simple-icons";
+import { siGoogleadsense, siGooglesearchconsole, siInstagram } from "simple-icons";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { KpiCard } from "@/components/KpiCard";
 import { TrafficChart } from "@/components/TrafficChart";
@@ -10,6 +10,7 @@ import { SearchChart } from "@/components/SearchChart";
 import { EarningsChart } from "@/components/EarningsChart";
 import { SocialCards } from "@/components/SocialCards";
 import { FacebookSection } from "@/components/FacebookSection";
+import { InstagramSection } from "@/components/InstagramSection";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
 import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
@@ -152,12 +153,22 @@ export default async function ClientDashboard({ params }: Props) {
 
       <section aria-label="Redes sociales" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Redes sociales</h2>
-        <SocialCards facebookFollowers={latest.fb_followers} />
+        <SocialCards facebookFollowers={latest.fb_followers} instagramFollowers={latest.ig_followers} />
       </section>
 
       <section aria-label="Facebook" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Facebook</h2>
         <FacebookSection reach={latest.fb_reach} interactions={latest.fb_interactions} topPosts={latest.fb_top_posts} />
+      </section>
+
+      <section aria-label="Instagram" className="space-y-6">
+        <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
+            <path d={siInstagram.path} fill={`#${siInstagram.hex}`} />
+          </svg>
+          Instagram
+        </h2>
+        <InstagramSection reach={latest.ig_reach} interactions={latest.ig_interactions} topPosts={latest.ig_top_posts} />
       </section>
 
       <p className="text-center text-xs text-slate-400">
