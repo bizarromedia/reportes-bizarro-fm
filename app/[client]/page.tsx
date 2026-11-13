@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { KpiCard } from "@/components/KpiCard";
-import { ReachEngagementChart } from "@/components/ReachEngagementChart";
 import { TrafficChart } from "@/components/TrafficChart";
 import { UsersLineChart } from "@/components/UsersLineChart";
 import { SearchChart } from "@/components/SearchChart";
@@ -63,11 +62,11 @@ export default async function ClientDashboard({ params }: Props) {
 
   return (
     <main style={themeStyle} className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:py-10">
-      <Header brandName={brand.name} year={year} weeks={reports.length} />
+      <Header brandName={brand.name} logo={brand.logo} year={year} weeks={reports.length} />
 
       <ExecutiveSummary summary={latest.ai_summary} weekLabel={formatWeekLabel(latest.week_start)} />
 
-      <section aria-label="Indicadores clave" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Indicadores clave" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {kpis.map((kpi) => (
           <KpiCard
             key={kpi.key}
@@ -99,17 +98,8 @@ export default async function ClientDashboard({ params }: Props) {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
-          <TrafficChart data={chartData} color={brand.primary} />
-        </div>
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
-          <ReachEngagementChart
-            data={chartData}
-            reachColor={brand.primary}
-            interactionsColor={brand.secondary}
-          />
-        </div>
+      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+        <TrafficChart data={chartData} color={brand.primary} />
       </section>
 
       <p className="text-center text-xs text-slate-400">
@@ -132,9 +122,16 @@ function Header({
 }) {
   return (
     <header className="flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <p className="text-sm font-bold uppercase tracking-widest text-brand">{brandName.split(" ")[0]}</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Reporte semanal del sitio web</h1>
+      <div className="flex items-center gap-6">
+        {logo && (
+          // Logo vectorial (SVG) con fondo transparente.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo} alt={brandName} className="h-14 w-auto sm:h-16" />
+        )}
+        <div>
+          <p className="text-sm font-medium text-brand">Reporte semanal del sitio web</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">{brandName}</h1>
+        </div>
       </div>
       <p className="text-sm text-slate-500">
         {year} · {weeks} {weeks === 1 ? "semana" : "semanas"}

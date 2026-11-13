@@ -5,6 +5,8 @@ export type Brand = {
   primary: string;
   /** Color secundario para series de comparación. */
   secondary: string;
+  /** Ruta pública del logo (carpeta public/). */
+  logo?: string;
 };
 
 /**
@@ -14,9 +16,10 @@ export type Brand = {
 export const BRANDS: Record<string, Brand> = {
   "bizarro-fm": {
     name: "Bizarro FM",
-    // Paleta del reporte de referencia de Bizarro FM (naranja de acento y gris neutro).
+    // Paleta de los materiales Bizarro FM: naranja óxido, carbón y gris claro.
     primary: "#A84B06",
-    secondary: "#9A9A9A",
+    secondary: "#1D1D1B",
+    logo: "/brand/bizarro-fm-logo.svg",
   },
 };
 

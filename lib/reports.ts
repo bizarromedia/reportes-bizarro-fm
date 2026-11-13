@@ -34,8 +34,6 @@ export function percentChange(current: number | null, previous: number | null): 
 const KPI_DEFINITIONS: { key: KpiKey; label: string }[] = [
   { key: "users", label: "Usuarios" },
   { key: "avg_time_on_site_seconds", label: "Tiempo en el sitio" },
-  { key: "social_reach", label: "Alcance social" },
-  { key: "followers", label: "Seguidores" },
 ];
 
 /** Construye los 4 KPIs comparando la última semana con la anterior. */

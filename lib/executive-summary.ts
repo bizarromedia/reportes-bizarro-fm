@@ -36,12 +36,6 @@ export async function generateExecutiveSummary(
         current.avg_time_on_site_seconds,
         previous?.avg_time_on_site_seconds,
       ),
-      alcance_social: pickMetric(current.social_reach, previous?.social_reach),
-      interacciones_sociales: pickMetric(
-        current.social_interactions,
-        previous?.social_interactions,
-      ),
-      seguidores: pickMetric(current.followers, previous?.followers),
       busqueda_clics: pickMetric(current.search_clicks, previous?.search_clicks),
       busqueda_impresiones: pickMetric(current.search_impressions, previous?.search_impressions),
       busqueda_posicion_media: pickMetric(current.search_avg_position, previous?.search_avg_position),

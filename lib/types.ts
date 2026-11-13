@@ -18,7 +18,7 @@ export type WeeklyReport = {
   search_avg_position: number | null;
 };
 
-export type KpiKey = "users" | "avg_time_on_site_seconds" | "social_reach" | "followers";
+export type KpiKey = "users" | "avg_time_on_site_seconds";
 
 export type Kpi = {
   key: KpiKey;
