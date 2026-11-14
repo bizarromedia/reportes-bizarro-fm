@@ -7,7 +7,7 @@ import { fetchInstagramWeek } from "@/lib/instagram";
 import { fetchThreadsWeek } from "@/lib/threads";
 import { fetchXWeek } from "@/lib/x";
 import { fetchYouTubeWeek } from "@/lib/youtube";
-import { fetchMailchimpSnapshot } from "@/lib/mailchimp";
+import { fetchMailchimpCampaigns, fetchMailchimpSnapshot } from "@/lib/mailchimp";
 import { fetchGaWeek } from "@/lib/google-analytics";
 import { fetchSearchConsoleWeek } from "@/lib/search-console";
 import { REPORTS_TABLE } from "@/lib/reports";
@@ -77,6 +77,10 @@ export async function GET(request: NextRequest) {
       console.error("[cron/mailchimp]", err instanceof Error ? err.message : err);
       return null;
     });
+    const mcCampaigns = await fetchMailchimpCampaigns(weekStart, weekEnd).catch((err) => {
+      console.error("[cron/mailchimp-campaigns]", err instanceof Error ? err.message : err);
+      return null;
+    });
     // Facebook semanal (publicaciones, alcance). Si falla, se guarda sin estos datos.
     const fbWeek = await fetchFacebookWeek(weekStart, weekEnd).catch((err) => {
       console.error("[cron/facebook-week]", err instanceof Error ? err.message : err);
@@ -129,6 +133,9 @@ export async function GET(request: NextRequest) {
       yt_views: ytWeek?.views ?? null,
       yt_interactions: ytWeek?.interactions ?? null,
       mc_contacts: mc?.uniqueContacts ?? null,
+      mc_sent: mcCampaigns?.sent ?? null,
+      mc_opens: mcCampaigns?.opens ?? null,
+      mc_clicks: mcCampaigns?.clicks ?? null,
     };
 
     // 3) Resumen con Claude y guardado

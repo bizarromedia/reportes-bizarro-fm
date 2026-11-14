@@ -43,6 +43,9 @@ export type WeeklyReport = {
   yt_top_videos: { id: string; title: string | null; views: number; likes: number; comments: number; shares: number; interactions: number }[] | null;
   mc_contacts: number | null;
   mc_lists: { name: string; subscribed: number }[] | null;
+  mc_sent: number | null;
+  mc_opens: number | null;
+  mc_clicks: number | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";

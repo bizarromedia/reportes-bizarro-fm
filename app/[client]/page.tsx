@@ -207,7 +207,7 @@ export default async function ClientDashboard({ params }: Props) {
 
       <section aria-label="Email marketing" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Email marketing (Mailchimp)</h2>
-        <EmailSection contacts={latest.mc_contacts} lists={latest.mc_lists} />
+        <EmailSection contacts={latest.mc_contacts} lists={latest.mc_lists} sent={latest.mc_sent} opens={latest.mc_opens} clicks={latest.mc_clicks} />
       </section>
 
       <p className="text-center text-xs text-slate-400">

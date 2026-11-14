@@ -42,3 +42,44 @@ export async function fetchMailchimpSnapshot(): Promise<MailchimpSnapshot> {
 
   return { uniqueContacts: unique.size, lists };
 }
+
+export type MailchimpWeekCampaigns = {
+  sent: number;
+  /** Aperturas únicas. */
+  opens: number;
+  /** Clics únicos de suscriptores. */
+  clicks: number;
+  campaigns: number;
+};
+
+/** Totales de campañas enviadas en el rango (YYYY-MM-DD, ambos incluidos). */
+export async function fetchMailchimpCampaigns(startDate: string, endDate: string): Promise<MailchimpWeekCampaigns> {
+  const key = process.env.MAILCHIMP_API_KEY;
+  if (!key) throw new Error("Falta MAILCHIMP_API_KEY.");
+  const dc = key.split("-").pop();
+  const headers = { authorization: "Basic " + Buffer.from(`any:${key}`).toString("base64") };
+
+  const q = new URLSearchParams({
+    since_send_time: `${startDate}T00:00:00+00:00`,
+    before_send_time: `${endDate}T23:59:59+00:00`,
+    count: "100",
+    fields: "reports.emails_sent,reports.opens.unique_opens,reports.clicks.unique_subscriber_clicks,total_items",
+  });
+  const res = await fetch(`https://${dc}.api.mailchimp.com/3.0/reports?${q}`, { headers });
+  const data = (await res.json()) as {
+    reports?: { emails_sent?: number; opens?: { unique_opens?: number }; clicks?: { unique_subscriber_clicks?: number } }[];
+    total_items?: number;
+    title?: string;
+  };
+  if (!res.ok || !data.reports) throw new Error(`Mailchimp reportes: ${data.title ?? "error"}`);
+
+  return data.reports.reduce(
+    (acc, r) => ({
+      sent: acc.sent + (r.emails_sent ?? 0),
+      opens: acc.opens + (r.opens?.unique_opens ?? 0),
+      clicks: acc.clicks + (r.clicks?.unique_subscriber_clicks ?? 0),
+      campaigns: acc.campaigns + 1,
+    }),
+    { sent: 0, opens: 0, clicks: 0, campaigns: 0 },
+  );
+}
