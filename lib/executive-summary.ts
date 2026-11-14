@@ -31,6 +31,7 @@ export type WeekSnapshot = {
   yt_subscribers?: number | null;
   yt_views?: number | null;
   yt_interactions?: number | null;
+  mc_contacts?: number | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */

@@ -14,6 +14,7 @@ import { InstagramSection } from "@/components/InstagramSection";
 import { ThreadsSection } from "@/components/ThreadsSection";
 import { XSection } from "@/components/XSection";
 import { YouTubeSection } from "@/components/YouTubeSection";
+import { EmailSection } from "@/components/EmailSection";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
 import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
@@ -202,6 +203,11 @@ export default async function ClientDashboard({ params }: Props) {
           YouTube
         </h2>
         <YouTubeSection views={latest.yt_views} interactions={latest.yt_interactions} topVideos={latest.yt_top_videos} />
+      </section>
+
+      <section aria-label="Email marketing" className="space-y-6">
+        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Email marketing (Mailchimp)</h2>
+        <EmailSection contacts={latest.mc_contacts} lists={latest.mc_lists} />
       </section>
 
       <p className="text-center text-xs text-slate-400">
