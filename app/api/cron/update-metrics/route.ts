@@ -9,6 +9,7 @@ import { fetchXWeek } from "@/lib/x";
 import { fetchYouTubeWeek } from "@/lib/youtube";
 import { previousFullWeek } from "@/lib/week";
 import { fetchMailchimpCampaigns, fetchMailchimpSnapshot } from "@/lib/mailchimp";
+import { fetchTikTokWeek } from "@/lib/tiktok";
 import { fetchGaWeek } from "@/lib/google-analytics";
 import { fetchSearchConsoleWeek } from "@/lib/search-console";
 import { REPORTS_TABLE } from "@/lib/reports";
@@ -76,6 +77,11 @@ export async function GET(request: NextRequest) {
       console.error("[cron/mailchimp-campaigns]", err instanceof Error ? err.message : err);
       return null;
     });
+    // TikTok semanal. Si falla (p. ej. app en revisión), se guarda sin estos datos.
+    const ttWeek = await fetchTikTokWeek(weekStart, weekEnd).catch((err) => {
+      console.error("[cron/tiktok-week]", err instanceof Error ? err.message : err);
+      return null;
+    });
     // Facebook semanal (publicaciones, alcance). Si falla, se guarda sin estos datos.
     const fbWeek = await fetchFacebookWeek(weekStart, weekEnd).catch((err) => {
       console.error("[cron/facebook-week]", err instanceof Error ? err.message : err);
@@ -131,6 +137,9 @@ export async function GET(request: NextRequest) {
       mc_sent: mcCampaigns?.sent ?? null,
       mc_opens: mcCampaigns?.opens ?? null,
       mc_clicks: mcCampaigns?.clicks ?? null,
+      tt_followers: ttWeek?.followers ?? null,
+      tt_views: ttWeek?.views ?? null,
+      tt_interactions: ttWeek?.interactions ?? null,
     };
 
     // 3) Resumen con Claude y guardado
@@ -139,7 +148,7 @@ export async function GET(request: NextRequest) {
     const { error: writeError } = await supabase
       .from(REPORTS_TABLE)
       .upsert(
-        { client_slug: clientSlug, ...snapshot, ai_summary, fb_top_posts: fbWeek?.topPosts ?? null, ig_top_posts: igWeek?.topPosts ?? null, threads_top_posts: threadsWeek?.topPosts ?? null, x_top_posts: xWeek?.topPosts ?? null, yt_top_videos: ytWeek?.topVideos ?? null, mc_lists: mc?.lists ?? null },
+        { client_slug: clientSlug, ...snapshot, ai_summary, fb_top_posts: fbWeek?.topPosts ?? null, ig_top_posts: igWeek?.topPosts ?? null, threads_top_posts: threadsWeek?.topPosts ?? null, x_top_posts: xWeek?.topPosts ?? null, yt_top_videos: ytWeek?.topVideos ?? null, mc_lists: mc?.lists ?? null, tt_top_videos: ttWeek?.topVideos ?? null },
         { onConflict: "client_slug,week_start" },
       );
 

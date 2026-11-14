@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { siGoogleadsense, siGooglesearchconsole, siInstagram, siThreads, siX, siYoutube } from "simple-icons";
+import { siGoogleadsense, siGooglesearchconsole, siInstagram, siThreads, siTiktok, siX, siYoutube } from "simple-icons";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { KpiCard } from "@/components/KpiCard";
 import { TrafficChart } from "@/components/TrafficChart";
@@ -15,6 +15,7 @@ import { ThreadsSection } from "@/components/ThreadsSection";
 import { XSection } from "@/components/XSection";
 import { YouTubeSection } from "@/components/YouTubeSection";
 import { EmailSection } from "@/components/EmailSection";
+import { TikTokSection } from "@/components/TikTokSection";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
 import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
@@ -157,7 +158,7 @@ export default async function ClientDashboard({ params }: Props) {
 
       <section aria-label="Redes sociales" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Redes sociales</h2>
-        <SocialCards facebookFollowers={latest.fb_followers} instagramFollowers={latest.ig_followers} threadsFollowers={latest.threads_followers} xFollowers={latest.x_followers} youtubeSubscribers={latest.yt_subscribers} />
+        <SocialCards facebookFollowers={latest.fb_followers} instagramFollowers={latest.ig_followers} threadsFollowers={latest.threads_followers} xFollowers={latest.x_followers} youtubeSubscribers={latest.yt_subscribers} tiktokFollowers={latest.tt_followers} />
       </section>
 
       <section aria-label="Facebook" className="space-y-6">
@@ -208,6 +209,16 @@ export default async function ClientDashboard({ params }: Props) {
       <section aria-label="Email marketing" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Email marketing (Mailchimp)</h2>
         <EmailSection contacts={latest.mc_contacts} lists={latest.mc_lists} sent={latest.mc_sent} opens={latest.mc_opens} clicks={latest.mc_clicks} />
+      </section>
+
+      <section aria-label="TikTok" className="space-y-6">
+        <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
+            <path d={siTiktok.path} fill={`#${siTiktok.hex}`} />
+          </svg>
+          TikTok
+        </h2>
+        <TikTokSection views={latest.tt_views} interactions={latest.tt_interactions} topVideos={latest.tt_top_videos} />
       </section>
 
       <p className="text-center text-xs text-slate-400">

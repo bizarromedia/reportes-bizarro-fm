@@ -14,19 +14,21 @@ export function SocialCards({
   threadsFollowers,
   xFollowers,
   youtubeSubscribers,
+  tiktokFollowers,
 }: {
   facebookFollowers: number | null;
   instagramFollowers: number | null;
   threadsFollowers: number | null;
   xFollowers: number | null;
   youtubeSubscribers: number | null;
+  tiktokFollowers: number | null;
 }) {
   const networks: Network[] = [
     { name: "Facebook", icon: siFacebook, followers: facebookFollowers },
     { name: "Instagram", icon: siInstagram, followers: instagramFollowers },
     { name: "Threads", icon: siThreads, followers: threadsFollowers },
     { name: "X", icon: siX, followers: xFollowers },
-    { name: "TikTok", icon: siTiktok, followers: null },
+    { name: "TikTok", icon: siTiktok, followers: tiktokFollowers },
     { name: "YouTube", icon: siYoutube, followers: youtubeSubscribers },
   ];
 

@@ -46,6 +46,10 @@ export type WeeklyReport = {
   mc_sent: number | null;
   mc_opens: number | null;
   mc_clicks: number | null;
+  tt_followers: number | null;
+  tt_views: number | null;
+  tt_interactions: number | null;
+  tt_top_videos: { id: string; title: string | null; views: number; likes: number; comments: number; shares: number; interactions: number }[] | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";
