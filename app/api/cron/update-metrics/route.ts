@@ -7,15 +7,13 @@ import { fetchInstagramWeek } from "@/lib/instagram";
 import { fetchThreadsWeek } from "@/lib/threads";
 import { fetchXWeek } from "@/lib/x";
 import { fetchYouTubeWeek } from "@/lib/youtube";
+import { previousFullWeek } from "@/lib/week";
 import { fetchMailchimpCampaigns, fetchMailchimpSnapshot } from "@/lib/mailchimp";
 import { fetchGaWeek } from "@/lib/google-analytics";
 import { fetchSearchConsoleWeek } from "@/lib/search-console";
 import { REPORTS_TABLE } from "@/lib/reports";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-const toIsoDate = (date: Date) => date.toISOString().slice(0, 10);
 
 /**
  * GET /api/cron/update-metrics
@@ -36,11 +34,8 @@ export async function GET(request: NextRequest) {
 
   const clientSlug = process.env.CRON_CLIENT_SLUG ?? "bizarro-fm";
 
-  // Ventana: los 7 días completos que terminan ayer (UTC). week_start = primer día de la ventana.
-  const windowEnd = new Date(Date.now() - DAY_MS);
-  const windowStart = new Date(windowEnd.getTime() - 6 * DAY_MS);
-  const weekStart = toIsoDate(windowStart);
-  const weekEnd = toIsoDate(windowEnd);
+  // Semana completa anterior: lunes a domingo, en hora de Ciudad de México.
+  const { weekStart, weekEnd } = previousFullWeek();
 
   try {
     const supabase = getSupabaseAdmin();
