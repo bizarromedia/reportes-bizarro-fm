@@ -54,7 +54,7 @@ export function TrafficChart({ data, color }: Props) {
         </div>
       </div>
 
-      <ResponsiveContainer width="100%" height={300}>
+      <div className="-mx-2 overflow-x-auto pb-2"><div style={{ minWidth: Math.max(data.length * 40, 320) }}><ResponsiveContainer width="100%" height={300}>
         <AreaChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="trafficFill" x1="0" y1="0" x2="0" y2="1">
@@ -63,7 +63,7 @@ export function TrafficChart({ data, color }: Props) {
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d4" vertical={false} />
-          <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
+          <XAxis dataKey="label" interval="preserveStartEnd" minTickGap={12} tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
           <YAxis
             tick={{ fontSize: 12, fill: "#64748b" }}
             tickLine={false}
@@ -89,7 +89,7 @@ export function TrafficChart({ data, color }: Props) {
           />
           <Brush dataKey="label" height={24} stroke={color} travellerWidth={10} />
         </AreaChart>
-      </ResponsiveContainer>
+      </ResponsiveContainer></div></div>
     </div>
   );
 }

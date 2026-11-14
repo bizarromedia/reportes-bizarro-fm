@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatInt } from "@/lib/format";
+import { formatCompact, formatInt } from "@/lib/format";
 import type { ChartPoint } from "@/lib/types";
 
 type SeriesKey = "clicks" | "ctr";
@@ -36,17 +36,17 @@ export function SearchChart({ data, clicksColor, ctrColor }: Props) {
         <p className="text-sm text-slate-500">Search Console · da clic en la leyenda para mostrar u ocultar una serie</p>
       </div>
 
-      <ResponsiveContainer width="100%" height={300}>
+      <div className="-mx-2 overflow-x-auto pb-2"><div style={{ minWidth: Math.max(data.length * 40, 320) }}><ResponsiveContainer width="100%" height={300}>
         <ComposedChart data={data} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d4" vertical={false} />
-          <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
+          <XAxis dataKey="label" interval="preserveStartEnd" minTickGap={12} tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
           <YAxis
             yAxisId="clicks"
             tick={{ fontSize: 12, fill: "#64748b" }}
             tickLine={false}
             axisLine={false}
-            width={70}
-            tickFormatter={(v: number) => formatInt(v)}
+            width={52}
+            tickFormatter={(v: number) => formatCompact(v)}
           />
           <YAxis
             yAxisId="ctr"
@@ -95,7 +95,7 @@ export function SearchChart({ data, clicksColor, ctrColor }: Props) {
             animationDuration={600}
           />
         </ComposedChart>
-      </ResponsiveContainer>
+      </ResponsiveContainer></div></div>
     </div>
   );
 }

@@ -20,15 +20,15 @@ export function EarningsChart({ data, color, currency }: Props) {
         <p className="text-sm text-slate-500">Ingresos estimados por semana ({currency})</p>
       </div>
 
-      <ResponsiveContainer width="100%" height={260}>
+      <div className="-mx-2 overflow-x-auto pb-2"><div style={{ minWidth: Math.max(data.length * 40, 320) }}><ResponsiveContainer width="100%" height={260}>
         <BarChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d4" vertical={false} />
-          <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
+          <XAxis dataKey="label" interval="preserveStartEnd" minTickGap={12} tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
           <YAxis
             tick={{ fontSize: 12, fill: "#64748b" }}
             tickLine={false}
             axisLine={false}
-            width={90}
+            width={64}
             tickFormatter={(v: number) => money(v, currency)}
           />
           <Tooltip
@@ -39,7 +39,7 @@ export function EarningsChart({ data, color, currency }: Props) {
           />
           <Bar dataKey="earnings" name="Ingresos" fill={color} radius={[6, 6, 0, 0]} maxBarSize={36} animationDuration={600} />
         </BarChart>
-      </ResponsiveContainer>
+      </ResponsiveContainer></div></div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatInt } from "@/lib/format";
+import { formatCompact, formatInt } from "@/lib/format";
 import type { ChartPoint } from "@/lib/types";
 
 type Props = {
@@ -26,16 +26,16 @@ export function UsersLineChart({ data, color, year }: Props) {
         <p className="text-sm text-slate-500">Una línea por semana con datos de GA4</p>
       </div>
 
-      <ResponsiveContainer width="100%" height={300}>
+      <div className="-mx-2 overflow-x-auto pb-2"><div style={{ minWidth: Math.max(data.length * 40, 320) }}><ResponsiveContainer width="100%" height={300}>
         <LineChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d4" vertical={false} />
-          <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
+          <XAxis dataKey="label" interval="preserveStartEnd" minTickGap={12} tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
           <YAxis
             tick={{ fontSize: 12, fill: "#64748b" }}
             tickLine={false}
             axisLine={false}
-            width={70}
-            tickFormatter={(v: number) => formatInt(v)}
+            width={52}
+            tickFormatter={(v: number) => formatCompact(v)}
           />
           <Tooltip
             formatter={(value) => [formatInt(Number(value)), "Usuarios"]}
@@ -52,7 +52,7 @@ export function UsersLineChart({ data, color, year }: Props) {
             animationDuration={600}
           />
         </LineChart>
-      </ResponsiveContainer>
+      </ResponsiveContainer></div></div>
     </div>
   );
 }
