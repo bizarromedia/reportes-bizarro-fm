@@ -28,6 +28,9 @@ export type WeekSnapshot = {
   x_followers?: number | null;
   x_impressions?: number | null;
   x_interactions?: number | null;
+  yt_subscribers?: number | null;
+  yt_views?: number | null;
+  yt_interactions?: number | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */

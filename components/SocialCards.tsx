@@ -13,11 +13,13 @@ export function SocialCards({
   instagramFollowers,
   threadsFollowers,
   xFollowers,
+  youtubeSubscribers,
 }: {
   facebookFollowers: number | null;
   instagramFollowers: number | null;
   threadsFollowers: number | null;
   xFollowers: number | null;
+  youtubeSubscribers: number | null;
 }) {
   const networks: Network[] = [
     { name: "Facebook", icon: siFacebook, followers: facebookFollowers },
@@ -25,7 +27,7 @@ export function SocialCards({
     { name: "Threads", icon: siThreads, followers: threadsFollowers },
     { name: "X", icon: siX, followers: xFollowers },
     { name: "TikTok", icon: siTiktok, followers: null },
-    { name: "YouTube", icon: siYoutube, followers: null },
+    { name: "YouTube", icon: siYoutube, followers: youtubeSubscribers },
   ];
 
   return (
