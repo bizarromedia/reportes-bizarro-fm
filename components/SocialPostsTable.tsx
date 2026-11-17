@@ -14,7 +14,7 @@ const ROWS: { name: string; value: (r: WeeklyReport) => number | null }[] = [
 export function SocialPostsTable({ report }: { report: WeeklyReport }) {
   return (
     <div className="panel overflow-x-auto p-5 sm:p-6">
-      <h3 className="mb-4 font-black uppercase tracking-wide text-ink">Publicaciones de la semana</h3>
+      <h3 className="mb-4 font-black uppercase tracking-wide text-ink">Publicaciones de la semana pasada</h3>
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b-2 border-ink">
