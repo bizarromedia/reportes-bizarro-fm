@@ -130,3 +130,16 @@ const weekFormatter = new Intl.DateTimeFormat("es-MX", {
 export function formatWeekLabel(isoDate: string): string {
   return weekFormatter.format(new Date(`${isoDate}T00:00:00Z`));
 }
+
+const dayFormatter = new Intl.DateTimeFormat("es-MX", { day: "numeric", timeZone: "UTC" });
+const monthFormatter = new Intl.DateTimeFormat("es-MX", { month: "long", timeZone: "UTC" });
+
+/** "2026-11-09" -> "9 al 15 de noviembre" (o "30 de noviembre al 6 de diciembre"). Lunes a domingo. */
+export function formatWeekRange(isoDate: string): string {
+  const start = new Date(`${isoDate}T00:00:00Z`);
+  const end = new Date(start.getTime() + 6 * 86_400_000);
+  if (start.getUTCMonth() === end.getUTCMonth()) {
+    return `${dayFormatter.format(start)} al ${dayFormatter.format(end)} de ${monthFormatter.format(end)}`;
+  }
+  return `${dayFormatter.format(start)} de ${monthFormatter.format(start)} al ${dayFormatter.format(end)} de ${monthFormatter.format(end)}`;
+}

@@ -19,7 +19,7 @@ import { EmailSection } from "@/components/EmailSection";
 import { TikTokSection } from "@/components/TikTokSection";
 import { getBrand } from "@/lib/brands";
 import { formatDuration, formatInt } from "@/lib/format";
-import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, getWeeklyReports, toChartPoints } from "@/lib/reports";
+import { buildEarningsKpi, buildKpis, buildSearchKpis, formatWeekLabel, formatWeekRange, getWeeklyReports, toChartPoints } from "@/lib/reports";
 import type { Kpi } from "@/lib/types";
 
 type Props = {
@@ -89,7 +89,7 @@ export default async function ClientDashboard({ params }: Props) {
     <main style={themeStyle} className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:py-10">
       <Header brandName={brand.name} logo={brand.logo} year={year} weeks={reports.length} />
 
-      <ExecutiveSummary summary={latest.ai_summary} weekLabel={formatWeekLabel(latest.week_start)} />
+      <ExecutiveSummary summary={latest.ai_summary} weekLabel={formatWeekRange(latest.week_start)} />
 
       <section aria-label="Indicadores clave" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {kpis.map((kpi) => (
