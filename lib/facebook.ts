@@ -39,6 +39,8 @@ export type FacebookWeek = {
   /** Suma de interacciones de las publicaciones de la semana. Null si no hay permisos. */
   interactions: number | null;
   topPosts: FacebookTopPost[];
+  /** Número de publicaciones de la semana. */
+  posts: number;
 };
 
 type GraphList<T> = { data?: T[]; error?: { message?: string } };
@@ -106,5 +108,5 @@ export async function fetchFacebookWeek(startDate: string, endDate: string): Pro
     reach = insights.data[0].values.reduce((sum, v) => sum + (v.value ?? 0), 0);
   }
 
-  return { reach, interactions, topPosts: ranked.slice(0, 3) };
+  return { reach, interactions, posts: topPosts.length, topPosts: ranked.slice(0, 3) };
 }

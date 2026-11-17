@@ -16,6 +16,8 @@ export type ThreadsWeek = {
   /** Me gusta + respuestas + reposts + citas de la semana. */
   interactions: number | null;
   topPosts: ThreadsTopPost[];
+  /** Número de publicaciones de la semana. */
+  posts: number;
 };
 
 const GRAPH = "https://graph.threads.net/v1.0";
@@ -89,5 +91,5 @@ export async function fetchThreadsWeek(startDate: string, endDate: string): Prom
   }
   topPosts.sort((a, b) => b.interactions - a.interactions);
 
-  return { followers, views, interactions, topPosts: topPosts.slice(0, 3) };
+  return { followers, views, interactions, posts: topPosts.length, topPosts: topPosts.slice(0, 3) };
 }

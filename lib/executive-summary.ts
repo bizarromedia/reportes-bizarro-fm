@@ -38,6 +38,12 @@ export type WeekSnapshot = {
   tt_followers?: number | null;
   tt_views?: number | null;
   tt_interactions?: number | null;
+  fb_posts?: number | null;
+  ig_posts?: number | null;
+  threads_posts?: number | null;
+  x_posts?: number | null;
+  yt_posts?: number | null;
+  tt_posts?: number | null;
 };
 
 /** Genera 3 viñetas en español con Claude. Lanza error si la respuesta no tiene el formato esperado. */

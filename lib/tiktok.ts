@@ -15,6 +15,8 @@ export type TikTokWeek = {
   views: number | null;
   interactions: number | null;
   topVideos: TikTokTopVideo[];
+  /** Número de videos publicados en la semana. */
+  posts: number;
 };
 
 const API = "https://open.tiktokapis.com/v2";
@@ -98,6 +100,7 @@ export async function fetchTikTokWeek(startDate: string, endDate: string): Promi
     followers,
     views: videos.reduce((s, x) => s + (x.view_count ?? 0), 0),
     interactions: videos.reduce((s, x) => s + (x.like_count ?? 0) + (x.comment_count ?? 0) + (x.share_count ?? 0), 0),
+    posts: videos.length,
     topVideos,
   };
 }

@@ -11,7 +11,7 @@ export async function getWeeklyReports(
   const { data, error } = await getSupabase()
     .from(REPORTS_TABLE)
     .select(
-      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary, search_clicks, search_impressions, search_avg_position, ad_earnings, ad_currency, fb_followers, fb_reach, fb_interactions, fb_top_posts, ig_followers, ig_reach, ig_interactions, ig_top_posts, threads_followers, threads_views, threads_interactions, threads_top_posts, x_followers, x_impressions, x_interactions, x_top_posts, yt_subscribers, yt_views, yt_interactions, yt_top_videos, mc_contacts, mc_lists, mc_sent, mc_opens, mc_clicks, tt_followers, tt_views, tt_interactions, tt_top_videos",
+      "id, client_slug, week_start, users, avg_time_on_site_seconds, social_reach, social_interactions, followers, ai_summary, search_clicks, search_impressions, search_avg_position, ad_earnings, ad_currency, fb_followers, fb_reach, fb_interactions, fb_top_posts, ig_followers, ig_reach, ig_interactions, ig_top_posts, threads_followers, threads_views, threads_interactions, threads_top_posts, x_followers, x_impressions, x_interactions, x_top_posts, yt_subscribers, yt_views, yt_interactions, yt_top_videos, mc_contacts, mc_lists, mc_sent, mc_opens, mc_clicks, tt_followers, tt_views, tt_interactions, tt_top_videos, fb_posts, ig_posts, threads_posts, x_posts, yt_posts, tt_posts",
     )
     .eq("client_slug", clientSlug)
     .gte("week_start", `${year}-01-01`)

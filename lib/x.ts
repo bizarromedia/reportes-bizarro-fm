@@ -16,6 +16,8 @@ export type XWeek = {
   impressions: number | null;
   interactions: number | null;
   topPosts: XTopPost[];
+  /** Número de publicaciones de la semana. */
+  posts: number;
 };
 
 const API = "https://api.x.com/2";
@@ -111,6 +113,7 @@ export async function fetchXWeek(startDate: string, endDate: string): Promise<XW
     followers: user.data.public_metrics?.followers_count ?? null,
     impressions: list.length ? impressions : null,
     interactions: list.reduce((s, t) => s + interactionsOf(t), 0),
+    posts: list.length,
     topPosts,
   };
 }

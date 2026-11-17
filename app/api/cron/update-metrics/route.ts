@@ -140,6 +140,12 @@ export async function GET(request: NextRequest) {
       tt_followers: ttWeek?.followers ?? null,
       tt_views: ttWeek?.views ?? null,
       tt_interactions: ttWeek?.interactions ?? null,
+      fb_posts: fbWeek?.posts ?? null,
+      ig_posts: igWeek?.posts ?? null,
+      threads_posts: threadsWeek?.posts ?? null,
+      x_posts: xWeek?.posts ?? null,
+      yt_posts: ytWeek?.posts ?? null,
+      tt_posts: ttWeek?.posts ?? null,
     };
 
     // 3) Resumen con Claude y guardado

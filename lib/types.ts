@@ -50,6 +50,13 @@ export type WeeklyReport = {
   tt_views: number | null;
   tt_interactions: number | null;
   tt_top_videos: { id: string; title: string | null; views: number; likes: number; comments: number; shares: number; interactions: number }[] | null;
+  /** Número de publicaciones de la semana por red (null si no se obtuvo). */
+  fb_posts: number | null;
+  ig_posts: number | null;
+  threads_posts: number | null;
+  x_posts: number | null;
+  yt_posts: number | null;
+  tt_posts: number | null;
 };
 
 export type KpiKey = "users" | "avg_time_on_site_seconds";

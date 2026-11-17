@@ -13,6 +13,8 @@ export type YouTubeWeek = {
   views: number | null;
   interactions: number | null;
   topVideos: YouTubeTopVideo[];
+  /** Número de videos publicados en la semana (aproximado si la API lo devuelve así). */
+  posts: number | null;
 };
 
 const ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports";
@@ -92,5 +94,20 @@ export async function fetchYouTubeWeek(startDate: string, endDate: string): Prom
     .sort((a, b) => b.views - a.views)
     .slice(0, 3);
 
-  return { subscribers, views: Number(views), interactions: Number(interactions), topVideos };
+  // Videos publicados en la semana (Data API: search con publishedAfter/publishedBefore).
+  const publishedAfter = new Date(Date.parse(`${startDate}T00:00:00Z`)).toISOString();
+  const publishedBefore = new Date(Date.parse(`${endDate}T00:00:00Z`) + 86_400_000).toISOString();
+  const searchQ = new URLSearchParams({
+    part: "id",
+    channelId,
+    type: "video",
+    publishedAfter,
+    publishedBefore,
+    maxResults: "1",
+  });
+  const searchRes = await fetch(`${DATA}/search?${searchQ}`, { headers: H });
+  const searchData = (await searchRes.json()) as { pageInfo?: { totalResults?: number } };
+  const posts = searchRes.ok && searchData.pageInfo?.totalResults != null ? searchData.pageInfo.totalResults : null;
+
+  return { subscribers, views: Number(views), interactions: Number(interactions), posts, topVideos };
 }

@@ -14,6 +14,8 @@ export type InstagramWeek = {
   /** Interacciones totales de la semana (insights). */
   interactions: number | null;
   topPosts: InstagramTopPost[];
+  /** Número de publicaciones de la semana. */
+  posts: number;
 };
 
 const GRAPH = "https://graph.facebook.com/v25.0";
@@ -75,5 +77,5 @@ export async function fetchInstagramWeek(startDate: string, endDate: string): Pr
     interactions = ins.data.find((m) => m.name === "total_interactions")?.total_value?.value ?? null;
   }
 
-  return { followers: ig.followers_count ?? null, reach, interactions, topPosts };
+  return { followers: ig.followers_count ?? null, reach, interactions, posts: media.data.length, topPosts };
 }
