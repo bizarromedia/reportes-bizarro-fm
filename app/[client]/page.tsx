@@ -206,11 +206,6 @@ export default async function ClientDashboard({ params }: Props) {
         <YouTubeSection views={latest.yt_views} interactions={latest.yt_interactions} topVideos={latest.yt_top_videos} />
       </section>
 
-      <section aria-label="Email marketing" className="space-y-6">
-        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Email marketing (Mailchimp)</h2>
-        <EmailSection contacts={latest.mc_contacts} lists={latest.mc_lists} sent={latest.mc_sent} opens={latest.mc_opens} clicks={latest.mc_clicks} />
-      </section>
-
       <section aria-label="TikTok" className="space-y-6">
         <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
@@ -219,6 +214,11 @@ export default async function ClientDashboard({ params }: Props) {
           TikTok
         </h2>
         <TikTokSection views={latest.tt_views} interactions={latest.tt_interactions} topVideos={latest.tt_top_videos} />
+      </section>
+
+      <section aria-label="Email marketing" className="space-y-6">
+        <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Email marketing (Mailchimp)</h2>
+        <EmailSection contacts={latest.mc_contacts} lists={latest.mc_lists} sent={latest.mc_sent} opens={latest.mc_opens} clicks={latest.mc_clicks} />
       </section>
 
       <p className="text-center text-xs text-slate-400">
