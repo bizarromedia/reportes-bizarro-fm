@@ -46,7 +46,7 @@ export function SocialCards({ current, previous }: { current: WeeklyReport; prev
                   {variation !== null ? (
                     <span
                       className={`inline-flex items-center gap-1 px-2 py-0.5 font-bold text-paper ${
-                        isUp ? "bg-ink" : "bg-brand"
+                        isUp ? "bg-emerald-700" : "bg-red-700"
                       }`}
                     >
                       <span aria-hidden>{isUp ? "▲" : "▼"}</span>

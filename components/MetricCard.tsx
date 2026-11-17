@@ -18,7 +18,7 @@ export function MetricCard({ label, value, variation, description }: Props) {
       <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">{value}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
         {variation !== null && (
-          <span className={`inline-flex items-center gap-1 px-2 py-0.5 font-bold text-paper ${isUp ? "bg-ink" : "bg-brand"}`}>
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 font-bold text-paper ${isUp ? "bg-emerald-700" : "bg-red-700"}`}>
             <span aria-hidden>{isUp ? "▲" : "▼"}</span>
             {formatPercent(variation)}
           </span>
