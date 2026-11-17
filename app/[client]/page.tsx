@@ -196,16 +196,6 @@ export default async function ClientDashboard({ params }: Props) {
         <XSection impressions={latest.x_impressions} interactions={latest.x_interactions} topPosts={latest.x_top_posts} />
       </section>
 
-      <section aria-label="YouTube" className="space-y-6">
-        <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
-            <path d={siYoutube.path} fill={`#${siYoutube.hex}`} />
-          </svg>
-          YouTube
-        </h2>
-        <YouTubeSection views={latest.yt_views} interactions={latest.yt_interactions} topVideos={latest.yt_top_videos} />
-      </section>
-
       <section aria-label="TikTok" className="space-y-6">
         <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
@@ -214,6 +204,16 @@ export default async function ClientDashboard({ params }: Props) {
           TikTok
         </h2>
         <TikTokSection views={latest.tt_views} interactions={latest.tt_interactions} topVideos={latest.tt_top_videos} />
+      </section>
+
+      <section aria-label="YouTube" className="space-y-6">
+        <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.14em] text-ink">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
+            <path d={siYoutube.path} fill={`#${siYoutube.hex}`} />
+          </svg>
+          YouTube
+        </h2>
+        <YouTubeSection views={latest.yt_views} interactions={latest.yt_interactions} topVideos={latest.yt_top_videos} />
       </section>
 
       <section aria-label="Email marketing" className="space-y-6">
