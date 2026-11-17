@@ -83,6 +83,7 @@ export default async function ClientDashboard({ params }: Props) {
   const searchKpis = buildSearchKpis(reports);
   const earnings = buildEarningsKpi(reports);
   const chartData = toChartPoints(reports);
+  const previous = reports.at(-2) ?? null;
 
   return (
     <main style={themeStyle} className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:py-10">
@@ -165,7 +166,7 @@ export default async function ClientDashboard({ params }: Props) {
 
       <section aria-label="Facebook" className="space-y-6">
         <h2 className="text-sm font-black uppercase tracking-[0.14em] text-ink">Facebook</h2>
-        <FacebookSection reach={latest.fb_reach} interactions={latest.fb_interactions} topPosts={latest.fb_top_posts} />
+        <FacebookSection reach={latest.fb_reach} interactions={latest.fb_interactions} topPosts={latest.fb_top_posts} previous={previous} />
       </section>
 
       <section aria-label="Instagram" className="space-y-6">
@@ -175,7 +176,7 @@ export default async function ClientDashboard({ params }: Props) {
           </svg>
           Instagram
         </h2>
-        <InstagramSection reach={latest.ig_reach} interactions={latest.ig_interactions} topPosts={latest.ig_top_posts} />
+        <InstagramSection reach={latest.ig_reach} interactions={latest.ig_interactions} topPosts={latest.ig_top_posts} previous={previous} />
       </section>
 
       <section aria-label="Threads" className="space-y-6">
@@ -185,7 +186,7 @@ export default async function ClientDashboard({ params }: Props) {
           </svg>
           Threads
         </h2>
-        <ThreadsSection views={latest.threads_views} interactions={latest.threads_interactions} topPosts={latest.threads_top_posts} />
+        <ThreadsSection views={latest.threads_views} interactions={latest.threads_interactions} topPosts={latest.threads_top_posts} previous={previous} />
       </section>
 
       <section aria-label="X" className="space-y-6">
@@ -195,7 +196,7 @@ export default async function ClientDashboard({ params }: Props) {
           </svg>
           X
         </h2>
-        <XSection impressions={latest.x_impressions} interactions={latest.x_interactions} topPosts={latest.x_top_posts} />
+        <XSection impressions={latest.x_impressions} interactions={latest.x_interactions} topPosts={latest.x_top_posts} previous={previous} />
       </section>
 
       <section aria-label="TikTok" className="space-y-6">
@@ -205,7 +206,7 @@ export default async function ClientDashboard({ params }: Props) {
           </svg>
           TikTok
         </h2>
-        <TikTokSection views={latest.tt_views} interactions={latest.tt_interactions} topVideos={latest.tt_top_videos} />
+        <TikTokSection views={latest.tt_views} interactions={latest.tt_interactions} topVideos={latest.tt_top_videos} previous={previous} />
       </section>
 
       <section aria-label="YouTube" className="space-y-6">
@@ -215,7 +216,7 @@ export default async function ClientDashboard({ params }: Props) {
           </svg>
           YouTube
         </h2>
-        <YouTubeSection views={latest.yt_views} interactions={latest.yt_interactions} topVideos={latest.yt_top_videos} />
+        <YouTubeSection views={latest.yt_views} interactions={latest.yt_interactions} topVideos={latest.yt_top_videos} previous={previous} />
       </section>
 
       <section aria-label="Email marketing" className="space-y-6">

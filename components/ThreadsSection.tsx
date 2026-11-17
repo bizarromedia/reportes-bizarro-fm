@@ -1,32 +1,33 @@
 import { formatInt } from "@/lib/format";
+import { percentChange } from "@/lib/reports";
 import type { WeeklyReport } from "@/lib/types";
+import { MetricCard } from "@/components/MetricCard";
 
 type Props = {
   views: WeeklyReport["threads_views"];
   interactions: WeeklyReport["threads_interactions"];
   topPosts: WeeklyReport["threads_top_posts"];
+  previous: WeeklyReport | null;
 };
 
-export function ThreadsSection({ views, interactions, topPosts }: Props) {
+export function ThreadsSection({ views, interactions, topPosts, previous }: Props) {
   const posts = topPosts ?? [];
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <article className="panel p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">Vistas</p>
-          <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">
-            {views == null ? "—" : formatInt(views)}
-          </p>
-          <p className="mt-4 text-sm text-ink/60">{views == null ? "Sin datos esta semana" : "vistas de publicaciones en la semana"}</p>
-        </article>
-        <article className="panel p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">Interacciones</p>
-          <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">
-            {interactions == null ? "—" : formatInt(interactions)}
-          </p>
-          <p className="mt-4 text-sm text-ink/60">me gusta, respuestas, reposts y citas</p>
-        </article>
+        <MetricCard
+          label="Vistas"
+          value={views == null ? "—" : formatInt(views)}
+          variation={percentChange(views, previous?.threads_views ?? null)}
+          description={views == null ? "Sin datos esta semana" : "vistas de publicaciones en la semana"}
+        />
+        <MetricCard
+          label="Interacciones"
+          value={interactions == null ? "—" : formatInt(interactions)}
+          variation={percentChange(interactions, previous?.threads_interactions ?? null)}
+          description="me gusta, respuestas, reposts y citas"
+        />
       </div>
 
       <div className="space-y-4">

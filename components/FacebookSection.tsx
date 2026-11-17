@@ -1,36 +1,35 @@
 import { formatInt } from "@/lib/format";
+import { percentChange } from "@/lib/reports";
 import type { WeeklyReport } from "@/lib/types";
+import { MetricCard } from "@/components/MetricCard";
 
 type Props = {
   reach: WeeklyReport["fb_reach"];
   interactions: WeeklyReport["fb_interactions"];
   topPosts: WeeklyReport["fb_top_posts"];
+  previous: WeeklyReport | null;
 };
 
 const PENDING = "Pendiente de permiso";
 
-export function FacebookSection({ reach, interactions, topPosts }: Props) {
+export function FacebookSection({ reach, interactions, topPosts, previous }: Props) {
   const posts = topPosts ?? [];
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <article className="panel p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">Alcance</p>
-          <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">
-            {reach == null ? "—" : formatInt(reach)}
-          </p>
-          <p className="mt-4 text-sm text-ink/60">{reach == null ? PENDING : "personas alcanzadas en la semana"}</p>
-        </article>
-        <article className="panel p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">Interacciones</p>
-          <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">
-            {interactions == null ? "—" : formatInt(interactions)}
-          </p>
-          <p className="mt-4 text-sm text-ink/60">
-            {interactions == null ? PENDING : "me gusta, comentarios y compartidos"}
-          </p>
-        </article>
+        <MetricCard
+          label="Alcance"
+          value={reach == null ? "—" : formatInt(reach)}
+          variation={percentChange(reach, previous?.fb_reach ?? null)}
+          description={reach == null ? PENDING : "personas alcanzadas en la semana"}
+        />
+        <MetricCard
+          label="Interacciones"
+          value={interactions == null ? "—" : formatInt(interactions)}
+          variation={percentChange(interactions, previous?.fb_interactions ?? null)}
+          description={interactions == null ? PENDING : "me gusta, comentarios y compartidos"}
+        />
       </div>
 
       <div className="space-y-4">

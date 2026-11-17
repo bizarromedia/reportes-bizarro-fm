@@ -1,32 +1,33 @@
 import { formatInt } from "@/lib/format";
+import { percentChange } from "@/lib/reports";
 import type { WeeklyReport } from "@/lib/types";
+import { MetricCard } from "@/components/MetricCard";
 
 type Props = {
   views: WeeklyReport["yt_views"];
   interactions: WeeklyReport["yt_interactions"];
   topVideos: WeeklyReport["yt_top_videos"];
+  previous: WeeklyReport | null;
 };
 
-export function YouTubeSection({ views, interactions, topVideos }: Props) {
+export function YouTubeSection({ views, interactions, topVideos, previous }: Props) {
   const videos = topVideos ?? [];
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <article className="panel p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">Vistas</p>
-          <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">
-            {views == null ? "—" : formatInt(views)}
-          </p>
-          <p className="mt-4 text-sm text-ink/60">{views == null ? "Sin datos esta semana" : "vistas de videos en la semana"}</p>
-        </article>
-        <article className="panel p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">Interacciones</p>
-          <p className="mt-3 text-4xl font-black leading-none tracking-tight text-ink sm:text-5xl">
-            {interactions == null ? "—" : formatInt(interactions)}
-          </p>
-          <p className="mt-4 text-sm text-ink/60">me gusta, comentarios y compartidos</p>
-        </article>
+        <MetricCard
+          label="Vistas"
+          value={views == null ? "—" : formatInt(views)}
+          variation={percentChange(views, previous?.yt_views ?? null)}
+          description={views == null ? "Sin datos esta semana" : "vistas de videos en la semana"}
+        />
+        <MetricCard
+          label="Interacciones"
+          value={interactions == null ? "—" : formatInt(interactions)}
+          variation={percentChange(interactions, previous?.yt_interactions ?? null)}
+          description="me gusta, comentarios y compartidos"
+        />
       </div>
 
       <div className="space-y-4">
